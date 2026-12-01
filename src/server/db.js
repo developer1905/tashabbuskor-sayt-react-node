@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, uid INTEGER, data TEXT 
 CREATE TABLE IF NOT EXISTS attempts(k TEXT NOT NULL, t INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS attempts_k ON attempts(k,t);
 CREATE TABLE IF NOT EXISTS log(id INTEGER PRIMARY KEY, t INTEGER NOT NULL, user TEXT, ip TEXT, action TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS applications(id INTEGER PRIMARY KEY, uid INTEGER NOT NULL, subject TEXT NOT NULL, phone TEXT NOT NULL DEFAULT '', message TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', reply TEXT NOT NULL DEFAULT '', created INTEGER NOT NULL, updated INTEGER NOT NULL);
 `);
 
 // Barcha so'rovlar tayyorlangan (parametrli) ko'rinishda bajariladi.

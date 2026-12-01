@@ -58,6 +58,19 @@ export function currentUser(ctx) {
   if (!u || u.sess !== s.sver || now() - s.born > ABSOLUTE_LIMIT) { newSession(ctx); return null; }
   return u;
 }
+/** Ochiq sahifalarda cookie qo'ymasdan faqat mavjud sessiyani o'qiydi. */
+export function peekUser(req) {
+  const token = readCookie(req, cookieName(req));
+  if (!/^[a-f0-9]{64}$/.test(token)) return null;
+  const t = now();
+  const row = get('SELECT data FROM sessions WHERE id=? AND born>=? AND seen>=?', sha(token), t - ABSOLUTE_LIMIT, t - IDLE_LIMIT);
+  if (!row) return null;
+  const s = JSON.parse(row.data);
+  if (!s.uid) return null;
+  const u = get('SELECT id, username, role, sess FROM users WHERE id=? AND active=1', s.uid);
+  if (!u || u.sess !== s.sver) return null;
+  return u;
+}
 export const log = (ctx, action, user) => audit(action, user ?? ctx.session?.uname ?? '-', clientIp(ctx.req));
 export function loginUser(ctx, u) {
   newSession(ctx, { uid: u.id, uname: u.username, sver: u.sess });

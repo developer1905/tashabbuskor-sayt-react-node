@@ -53,7 +53,7 @@ const ROUTES = {
   'posts/edit': (c, u) => C.entryEdit(c, u, 'post'), 'pages/edit': (c, u) => C.entryEdit(c, u, 'page'),
   preview: C.preview, media: C.media, 'media/list': C.mediaList, 'media/chunk': C.mediaChunk, 'media/action': C.mediaAction,
   site: C.site, 'site/edit': C.siteEdit, 'site/history': C.history,
-  users: S.users, account: S.account, backup: S.backup, log: S.auditLog, help: S.help,
+  applications: S.applications, users: S.users, account: S.account, backup: S.backup, log: S.auditLog, help: S.help,
 };
 const ADMIN_ONLY = new Set(['site', 'users', 'backup', 'log']);
 const OPEN = { login: S.login, '2fa': S.twoFactor, reset: S.reset };
@@ -73,7 +73,11 @@ async function adminRoute(ctx, p) {
   if (Object.hasOwn(OPEN, p)) { await OPEN[p](ctx); return; }
   const u = auth.currentUser(ctx);
   if (!u) { if (p.startsWith('media/')) json({ error: 'Sessiya tugagan. Qaytadan kiring.' }, 401); redirectTo(aurl('login')); }
-  if (p === 'logout') { if (ctx.post) { auth.log(ctx, 'Tizimdan chiqdi'); auth.newSession(ctx); } redirectTo(aurl('login')); }
+  if (p === 'logout') { if (ctx.post) { auth.log(ctx, 'Tizimdan chiqdi'); auth.newSession(ctx); } redirectTo(u.role === 'user' ? '/' : aurl('login')); }
+  if (!['admin', 'editor'].includes(u.role)) {
+    if (p.startsWith('media/')) json({ error: 'Ruxsat yo‘q.' }, 403);
+    throw new Halt(403, '<!DOCTYPE html><meta charset="utf-8"><title>Ruxsat yo‘q</title><p>Oddiy foydalanuvchilar admin panelga kira olmaydi. <a href="/profile">Profilga o‘tish</a> · <a href="/">Bosh sahifa</a></p>', { 'Content-Type': 'text/html; charset=utf-8' });
+  }
   if (ADMIN_ONLY.has(p.split('/')[0]) && u.role !== 'admin') adminPage(ctx, 'Ruxsat yo‘q', <p>Bu bo‘lim faqat administrator uchun.</p>, u, '', 403);
   if (!Object.hasOwn(ROUTES, p)) adminPage(ctx, 'Sahifa topilmadi', <p><a className="b" href={aurl()}>Bosh panelga qaytish</a></p>, u, '', 404);
   await ROUTES[p](ctx, u);
@@ -101,7 +105,7 @@ const server = http.createServer(async (req, res) => {
       arg: (k) => url.searchParams.get(k) ?? '',
     };
     if (p === 'admin' || p.startsWith('admin/')) await adminRoute(ctx, p.slice(6));
-    else publicRoute(ctx, p);
+    else await publicRoute(ctx, p);
     if (!res.headersSent) throw new Error('Javob qaytarilmadi');
   } catch (e) {
     if (e instanceof Halt) {

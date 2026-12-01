@@ -167,11 +167,47 @@ export async function account(ctx, user) {
   </>, u, 'account');
 }
 
-export async function users(ctx, u) {
+export function users(ctx, u) {
+  return usersPage(ctx, u);
+}
+export function applications(ctx, u) {
+  const STATUS = { new: ['Yangi', 'lime'], review: ['Ko‘rib chiqilmoqda', 'blue'], done: ['Hal qilindi', 'green'] };
+  if (ctx.post) {
+    const id = parseInt(ctx.field('id'), 10) || 0;
+    const act = ctx.field('act');
+    if (act === 'delete') {
+      run('DELETE FROM applications WHERE id=?', id);
+      log(ctx, `Arizani o‘chirdi (#${id})`);
+      flash(ctx, 'Ariza o‘chirildi.');
+    } else if (act === 'save') {
+      const st = Object.hasOwn(STATUS, ctx.field('status')) ? ctx.field('status') : 'new';
+      const reply = cleanText(ctx.field('reply'), 2000, true);
+      run('UPDATE applications SET status=?, reply=?, updated=? WHERE id=?', st, reply, now(), id);
+      log(ctx, `Arizani yangiladi (#${id})`);
+      flash(ctx, 'Ariza holati va javob saqlandi.');
+    }
+    go('applications');
+  }
+  const rows = all('SELECT a.*, u.username FROM applications a LEFT JOIN users u ON u.id=a.uid ORDER BY a.id DESC LIMIT 200');
+  adminPage(ctx, 'Foydalanuvchi arizalari', rows.length ? rows.map((r) => {
+    const [label, color] = STATUS[r.status] ?? STATUS.new;
+    return <details className="panel" key={r.id} open={r.status === 'new'}>
+      <summary><b>#{r.id} · {r.subject}</b> — {r.username || 'Noma’lum'} <Badge color={color}>{label}</Badge> <small>{when(r.created)}</small></summary>
+      <p><b>Telefon:</b> {r.phone || '—'}</p>
+      <p style={{ whiteSpace: 'pre-wrap' }}>{r.message}</p>
+      <Form ctx={ctx} to="applications" className="narrow"><input type="hidden" name="id" value={r.id} />
+        <label>Holati<select name="status" defaultValue={r.status}>{Object.entries(STATUS).map(([k, [v]]) => <option key={k} value={k}>{v}</option>)}</select></label>
+        <label>Javob matni<textarea name="reply" rows="3" defaultValue={r.reply} placeholder="Foydalanuvchiga javob yozing..." /></label>
+        <button className="b" name="act" value="save">Saqlash</button> <button className="b danger" name="act" value="delete">O‘chirish</button>
+      </Form>
+    </details>;
+  }) : <section className="panel"><p>Hozircha arizalar yo‘q.</p></section>, u, 'applications');
+}
+async function usersPage(ctx, u) {
   if (ctx.post) {
     const act = ctx.field('act');
     if (!(await auth.confirmPassword(u, ctx.field('current')))) { flash(ctx, 'O‘zingizning parolingiz noto‘g‘ri kiritildi.', 'err'); go('users'); }
-    const role = ctx.field('role') === 'admin' ? 'admin' : 'editor';
+    const role = ['admin', 'editor', 'user'].includes(ctx.field('role')) ? ctx.field('role') : 'editor';
     const pw = ctx.field('password');
     if (act === 'add') {
       const name = ctx.field('username').trim(); let problem;
@@ -197,11 +233,11 @@ export async function users(ctx, u) {
     }
     go('users');
   }
-  const Roles = ({ selected }) => <label>Roli<select name="role" defaultValue={selected}><option value="editor">Muharrir: yangiliklar, sahifalar, fayllar</option><option value="admin">Administrator: hamma narsa</option></select></label>;
+  const Roles = ({ selected }) => <label>Roli<select name="role" defaultValue={selected}><option value="user">Foydalanuvchi: faqat ariza qoldirish</option><option value="editor">Muharrir: yangiliklar, sahifalar, fayllar</option><option value="admin">Administrator: hamma narsa</option></select></label>;
   const Mine = () => <Current label="Sizning parolingiz (tasdiqlash uchun)" />;
   adminPage(ctx, 'Foydalanuvchilar', <>
     {all('SELECT * FROM users ORDER BY id').map((t) => (
-      <details className="panel" key={t.id}><summary><b>{t.username}</b> — {t.role === 'admin' ? 'Administrator' : 'Muharrir'}{t.active ? null : <> <Badge color="red">Bloklangan</Badge></>}{t.totp ? <> <Badge color="green">2 bosqichli</Badge></> : null} <small>Oxirgi kirish: {when(t.last_login)}</small></summary>
+      <details className="panel" key={t.id}><summary><b>{t.username}</b> — {t.role === 'admin' ? 'Administrator' : t.role === 'editor' ? 'Muharrir' : 'Foydalanuvchi'}{t.active ? null : <> <Badge color="red">Bloklangan</Badge></>}{t.totp ? <> <Badge color="green">2 bosqichli</Badge></> : null} <small>Oxirgi kirish: {when(t.last_login)}</small></summary>
         {t.id === u.id ? <p>Bu sizning hisobingiz. Parolni “Mening hisobim” bo‘limida o‘zgartiring.</p> : (
           <Form ctx={ctx} to="users" className="narrow"><input type="hidden" name="id" value={t.id} /><Roles selected={t.role} />
             <label>Holati<select name="active" defaultValue={t.active ? '1' : '0'}><option value="1">Faol</option><option value="0">Bloklangan</option></select></label>

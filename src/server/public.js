@@ -1,10 +1,11 @@
 /* Ochiq sahifalar uchun ma'lumot tayyorlash. Brauzerga faqat e'lon qilingan, ko'rinadigan ma'lumot yuboriladi. */
-import { content, all, get, val } from './db.js';
+import { content, all, get, run, val } from './db.js';
 import { POST_TYPES } from './schema.js';
 import { sanitizeHtml, htmlToText, cleanText, youtubeId } from './sanitize.js';
-import { html, plain, origin, Halt } from './http.js';
+import { html, plain, origin, Halt, readBody, parseForm, redirectTo } from './http.js';
 import { sitePage } from './render.jsx';
-import { now, fmtDate, len, escapeLike, pageNumber, query } from './util.js';
+import * as auth from './auth.js';
+import { now, fmtDate, when, len, escapeLike, pageNumber, query } from './util.js';
 
 export const liveWhere = () => `deleted IS NULL AND status='published' AND published_at<=${now()}`;
 const row = (r) => ({ ...r, data: JSON.parse(r.data) });
@@ -36,6 +37,15 @@ export function renderPage(ctx, c, page, { title, active = '', description, noin
     const d = JSON.parse(p.data);
     if (d.in_menu) nav.push({ href: `/page/${p.slug}`, label: has(d.menu) ? d.menu : d.title, current: active === `page/${p.slug}` });
   }
+  const u = ctx.session ? auth.currentUser(ctx) : auth.peekUser(ctx.req);
+  if (!u) {
+    nav.push({ href: '/login', label: { uz: 'Kirish', en: 'Login' }, current: active === 'login' });
+    nav.push({ href: '/register', label: { uz: 'Ro‘yxatdan o‘tish', en: 'Register' }, current: active === 'register' });
+  } else if (u.role === 'user') {
+    nav.push({ href: '/profile', label: { uz: `Profil (${u.username})`, en: `Profile (${u.username})` }, current: active === 'profile' });
+  } else {
+    nav.push({ href: '/admin', label: { uz: 'Admin panel', en: 'Admin panel' }, current: false });
+  }
   const data = { site: { name: c.site.name, logo: c.site.logo, footer: c.site.footer }, nav, page };
   html(sitePage(data, { title, description: description ?? c.site.description.uz, noindex, design: c.design, nonce: ctx.nonce }), status);
 }
@@ -59,9 +69,102 @@ function sitemap(ctx, c) {
   const base = origin(ctx.req);
   throw new Halt(200, `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${base}${u}</loc></url>`).join('')}</urlset>`, { 'Content-Type': 'application/xml; charset=utf-8' });
 }
-export function publicRoute(ctx, p) {
-  if (!['GET', 'HEAD'].includes(ctx.req.method)) throw new Halt(405, '', { Allow: 'GET, HEAD' });
+const pubFlash = (ctx, msg, type = 'ok') => { (ctx.session.pubFlash ??= []).push([type, msg]); };
+const popFlash = (ctx) => { const f = ctx.session.pubFlash ?? []; delete ctx.session.pubFlash; return f; };
+const STATUS_LABELS = { new: { uz: 'Yangi', en: 'New' }, review: { uz: 'Ko‘rib chiqilmoqda', en: 'In review' }, done: { uz: 'Hal qilindi', en: 'Resolved' } };
+
+async function publicAuthRoute(ctx, c, p) {
+  ctx.res.setHeader('Cache-Control', 'no-store');
+  auth.startSession(ctx);
+  if (ctx.post) {
+    ctx.form = parseForm(ctx.req.headers['content-type'], await readBody(ctx.req, 64 * 1024));
+    auth.checkCsrf(ctx, ctx.field('_csrf'));
+  }
+  const name = c.site.name.uz;
+  if (p === 'logout') {
+    if (ctx.post) { auth.log(ctx, 'Tizimdan chiqdi'); auth.newSession(ctx); }
+    redirectTo('/');
+  }
+  const current = auth.currentUser(ctx);
+  if (p === 'login') {
+    if (current) redirectTo(current.role === 'user' ? '/profile' : '/admin');
+    if (ctx.post) {
+      const uname = ctx.field('username').trim(), pw = ctx.field('password'), key = `pub_login:${ctx.ip}`;
+      if (auth.tooMany(key, 8)) {
+        pubFlash(ctx, 'Juda ko‘p muvaffaqiyatsiz urinish. 15 daqiqadan keyin qayta urinib ko‘ring.', 'err');
+      } else {
+        const u = get('SELECT * FROM users WHERE username=? AND active=1', uname);
+        const ok = await auth.verifyPassword(pw, u?.password ?? (await auth.dummyHash()));
+        if (!u || !ok) { auth.addAttempt(key); pubFlash(ctx, 'Login yoki parol noto‘g‘ri.', 'err'); }
+        else {
+          auth.clearAttempts(key);
+          if (u.role !== 'user' && u.totp) {
+            ctx.session.pending = { uid: u.id, until: now() + 300 };
+            redirectTo('/admin/2fa');
+          }
+          auth.loginUser(ctx, u);
+          redirectTo(u.role === 'user' ? '/profile' : '/admin');
+        }
+      }
+    }
+    renderPage(ctx, c, { view: 'login', csrf: ctx.session.csrf, msgs: popFlash(ctx), username: ctx.field('username') }, { title: `Kirish — ${name}`, active: 'login', noindex: true });
+  }
+  if (p === 'register') {
+    if (current) redirectTo(current.role === 'user' ? '/profile' : '/admin');
+    if (ctx.post) {
+      const uname = ctx.field('username').trim(), pw = ctx.field('password'), pw2 = ctx.field('password2'), key = `register:${ctx.ip}`;
+      if (auth.tooMany(key, 8)) {
+        pubFlash(ctx, 'Juda ko‘p urinish. Keyinroq qayta urinib ko‘ring.', 'err');
+      } else if (!/^[A-Za-z0-9_.-]{4,40}$/.test(uname)) {
+        pubFlash(ctx, 'Login 4–40 ta lotin harfi, raqam yoki _ . - belgilaridan iborat bo‘lsin.', 'err');
+      } else if (len(pw) < 8 || pw.length > 200) {
+        pubFlash(ctx, 'Parol kamida 8 ta belgidan iborat bo‘lsin.', 'err');
+      } else if (pw !== pw2) {
+        pubFlash(ctx, 'Parollar mos kelmadi.', 'err');
+      } else if (get('SELECT 1 x FROM users WHERE username=?', uname)) {
+        pubFlash(ctx, 'Bu login band. Boshqa login tanlang.', 'err');
+      } else {
+        auth.addAttempt(key);
+        const hash = await auth.hashPassword(pw);
+        const r = run("INSERT INTO users(username,password,role,created) VALUES(?,?,'user',?)", uname, hash, now());
+        const u = get('SELECT * FROM users WHERE id=?', r.lastInsertRowid);
+        auth.loginUser(ctx, u);
+        pubFlash(ctx, 'Muvaffaqiyatli ro‘yxatdan o‘tdingiz! Endi ariza qoldirishingiz mumkin.');
+        redirectTo('/profile');
+      }
+    }
+    renderPage(ctx, c, { view: 'register', csrf: ctx.session.csrf, msgs: popFlash(ctx), username: ctx.field('username') }, { title: `Ro‘yxatdan o‘tish — ${name}`, active: 'register', noindex: true });
+  }
+  if (p === 'profile') {
+    if (!current) redirectTo('/login');
+    if (ctx.post) {
+      const subject = cleanText(ctx.field('subject'), 150);
+      const phone = cleanText(ctx.field('phone'), 40);
+      const message = cleanText(ctx.field('message'), 2000, true);
+      if (len(subject) < 3) pubFlash(ctx, 'Ariza mavzusini kamida 3 ta belgi bilan kiriting.', 'err');
+      else if (len(message) < 5) pubFlash(ctx, 'Ariza matnini kamida 5 ta belgi bilan kiriting.', 'err');
+      else {
+        const t = now();
+        run("INSERT INTO applications(uid,subject,phone,message,status,reply,created,updated) VALUES(?,?,?,?,'new','',?,?)", current.id, subject, phone, message, t, t);
+        auth.log(ctx, `Ariza yubordi: ${subject}`);
+        pubFlash(ctx, 'Arizangiz qabul qilindi!');
+        redirectTo('/profile');
+      }
+    }
+    const items = all('SELECT id,subject,phone,message,status,reply,created FROM applications WHERE uid=? ORDER BY id DESC LIMIT 100', current.id)
+      .map((r) => ({ ...r, date: when(r.created), statusLabel: STATUS_LABELS[r.status] ?? STATUS_LABELS.new }));
+    renderPage(ctx, c, { view: 'profile', csrf: ctx.session.csrf, msgs: popFlash(ctx), user: { username: current.username, role: current.role }, items }, { title: `Profil — ${name}`, active: 'profile', noindex: true });
+  }
+}
+
+export async function publicRoute(ctx, p) {
   const c = content();
+  if (['login', 'register', 'profile', 'logout'].includes(p)) {
+    if (!['GET', 'HEAD', 'POST'].includes(ctx.req.method)) throw new Halt(405, '', { Allow: 'GET, HEAD, POST' });
+    await publicAuthRoute(ctx, c, p);
+    return;
+  }
+  if (!['GET', 'HEAD'].includes(ctx.req.method)) throw new Halt(405, '', { Allow: 'GET, HEAD' });
   const name = c.site.name.uz;
   if (p === '') {
     const latest = c.site.show_latest_news ? all(`SELECT * FROM entries WHERE kind='post' AND ${liveWhere()} ORDER BY pinned DESC, published_at DESC LIMIT 3`).map(row).map(card) : [];

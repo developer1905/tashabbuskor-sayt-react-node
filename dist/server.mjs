@@ -11578,6 +11578,7 @@ CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, uid INTEGER, data TEXT 
 CREATE TABLE IF NOT EXISTS attempts(k TEXT NOT NULL, t INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS attempts_k ON attempts(k,t);
 CREATE TABLE IF NOT EXISTS log(id INTEGER PRIMARY KEY, t INTEGER NOT NULL, user TEXT, ip TEXT, action TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS applications(id INTEGER PRIMARY KEY, uid INTEGER NOT NULL, subject TEXT NOT NULL, phone TEXT NOT NULL DEFAULT '', message TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', reply TEXT NOT NULL DEFAULT '', created INTEGER NOT NULL, updated INTEGER NOT NULL);
 `);
 var all = (sql, ...p) => db.prepare(sql).all(...p);
 var get = (sql, ...p) => db.prepare(sql).get(...p);
@@ -11931,6 +11932,7 @@ __export(auth_exports, {
   newSession: () => newSession,
   overLimit: () => overLimit,
   passwordProblem: () => passwordProblem,
+  peekUser: () => peekUser,
   recoveryHash: () => recoveryHash,
   removeSecret: () => removeSecret,
   safeEqual: () => safeEqual,
@@ -11996,6 +11998,18 @@ function currentUser(ctx) {
     newSession(ctx);
     return null;
   }
+  return u;
+}
+function peekUser(req) {
+  const token = readCookie(req, cookieName(req));
+  if (!/^[a-f0-9]{64}$/.test(token)) return null;
+  const t = now();
+  const row2 = get("SELECT data FROM sessions WHERE id=? AND born>=? AND seen>=?", sha(token), t - ABSOLUTE_LIMIT, t - IDLE_LIMIT);
+  if (!row2) return null;
+  const s = JSON.parse(row2.data);
+  if (!s.uid) return null;
+  const u = get("SELECT id, username, role, sess FROM users WHERE id=? AND active=1", s.uid);
+  if (!u || u.sess !== s.sver) return null;
   return u;
 }
 var log = (ctx, action, user) => audit(action, user ?? ctx.session?.uname ?? "-", clientIp(ctx.req));
@@ -12601,6 +12615,123 @@ function News({ p }) {
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "btn ghost", href: "/", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "← Bosh sahifaga qaytish", en: "← Back to home" } }) }) })
   ] }) });
 }
+function FlashList({ msgs }) {
+  if (!msgs?.length) return null;
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "flash-list", children: msgs.map(([t, m], i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: `flash ${t}`, role: "status", children: m }, i)) });
+}
+function LoginView({ p }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w auth-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "auth-card", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Tizimga kirish", en: "Sign in" } }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "intro", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Ariza qoldirish uchun hisobingizga kiring. Administratorlar ham shu yerdan kirishi mumkin.", en: "Sign in to submit an application." } }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FlashList, { msgs: p.msgs }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", { method: "post", action: "/login", className: "pub-form", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { type: "hidden", name: "_csrf", value: p.csrf }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Login", en: "Username" } }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { type: "text", name: "username", required: true, autoComplete: "username", defaultValue: p.username })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Parol", en: "Password" } }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { type: "password", name: "password", required: true, autoComplete: "current-password" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { className: "btn", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Kirish", en: "Sign in" } }) })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { className: "auth-alt", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Hisobingiz yo‘qmi?", en: "No account yet?" } }),
+      " ",
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { href: "/register", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Ro‘yxatdan o‘tish", en: "Register" } }) })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "btn ghost", href: "/", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "← Bosh sahifaga qaytish", en: "← Back to home" } }) }) })
+  ] }) }) });
+}
+function RegisterView({ p }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w auth-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "auth-card", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Ro‘yxatdan o‘tish", en: "Register" } }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "intro", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Ariza qoldirish uchun shaxsiy profil yarating.", en: "Create a personal profile to submit applications." } }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FlashList, { msgs: p.msgs }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", { method: "post", action: "/register", className: "pub-form", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { type: "hidden", name: "_csrf", value: p.csrf }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Login (4–40 ta lotin harfi yoki raqam)", en: "Username" } }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { type: "text", name: "username", required: true, autoComplete: "username", defaultValue: p.username })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Parol (kamida 8 ta belgi)", en: "Password (min 8 chars)" } }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { type: "password", name: "password", required: true, autoComplete: "new-password" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Parolni takrorlang", en: "Confirm password" } }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { type: "password", name: "password2", required: true, autoComplete: "new-password" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { className: "btn", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Ro‘yxatdan o‘tish", en: "Create account" } }) })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { className: "auth-alt", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Allaqachon hisobingiz bormi?", en: "Already have an account?" } }),
+      " ",
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { href: "/login", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Kirish", en: "Sign in" } }) })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "btn ghost", href: "/", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "← Bosh sahifaga qaytish", en: "← Back to home" } }) }) })
+  ] }) }) });
+}
+function ProfileView({ p }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "w", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "prof-head", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: `Shaxsiy profil: ${p.user.username}`, en: `Profile: ${p.user.username}` } }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Bu yerdan markazga ariza yuborishingiz va javoblarini kuzatishingiz mumkin.", en: "Submit applications and track replies here." } }) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "prof-actions", children: [
+        p.user.role !== "user" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "btn o", href: "/admin", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Admin panelga o‘tish", en: "Go to Admin" } }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", { method: "post", action: "/logout", className: "inline-form", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { type: "hidden", name: "_csrf", value: p.csrf }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { className: "btn ghost", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Chiqish", en: "Sign out" } }) })
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FlashList, { msgs: p.msgs }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "prof-grid", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "auth-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Yangi ariza qoldirish", en: "Submit an application" } }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", { method: "post", action: "/profile", className: "pub-form", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { type: "hidden", name: "_csrf", value: p.csrf }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Ariza mavzusi", en: "Subject" } }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { type: "text", name: "subject", required: true, maxLength: 150, placeholder: "Masalan: To‘garakka yozilish" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Telefon raqamingiz", en: "Phone number" } }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { type: "tel", name: "phone", maxLength: 40, placeholder: "+998 90 123 45 67" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Ariza matni", en: "Message" } }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", { name: "message", rows: 5, required: true, maxLength: 2e3, placeholder: "Murojaatingizni batafsil yozing..." })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { className: "btn", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Ariza yuborish", en: "Send application" } }) })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Mening arizalarim", en: "My applications" } }) }),
+        p.items.length ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", { className: "app-list", children: p.items.map((a) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { className: "app-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "app-top", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: a.subject }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `st st-${a.status}`, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: a.statusLabel }) })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { className: "app-meta", children: [
+            a.date,
+            a.phone ? ` · ${a.phone}` : ""
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "app-msg", children: a.message }),
+          a.reply && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "app-reply", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Markaz javobi:", en: "Reply:" } }) }),
+            " ",
+            a.reply
+          ] })
+        ] }, a.id)) }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "todo", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Hozircha yuborilgan arizalar yo‘q.", en: "No applications submitted yet." } }) })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "btn ghost", href: "/", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "← Bosh sahifaga qaytish", en: "← Back to home" } }) }) })
+  ] }) });
+}
 var VIEWS = {
   home: Home,
   section: ({ p }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Section, { s: p.section, children: [
@@ -12616,6 +12747,9 @@ var VIEWS = {
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "btn ghost", href: "/", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "← Bosh sahifaga qaytish", en: "← Back to home" } }) })
     ] })
   ] }) }),
+  login: LoginView,
+  register: RegisterView,
+  profile: ProfileView,
   missing: () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "w", children: [
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Sahifa topilmadi", en: "Page not found" } }) }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "btn", href: "/", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "← Bosh sahifaga qaytish", en: "← Back to home" } }) }) })
@@ -12741,6 +12875,15 @@ function renderPage(ctx, c, page, { title, active = "", description, noindex, st
     const d = JSON.parse(p.data);
     if (d.in_menu) nav.push({ href: `/page/${p.slug}`, label: has2(d.menu) ? d.menu : d.title, current: active === `page/${p.slug}` });
   }
+  const u = ctx.session ? currentUser(ctx) : peekUser(ctx.req);
+  if (!u) {
+    nav.push({ href: "/login", label: { uz: "Kirish", en: "Login" }, current: active === "login" });
+    nav.push({ href: "/register", label: { uz: "Ro‘yxatdan o‘tish", en: "Register" }, current: active === "register" });
+  } else if (u.role === "user") {
+    nav.push({ href: "/profile", label: { uz: `Profil (${u.username})`, en: `Profile (${u.username})` }, current: active === "profile" });
+  } else {
+    nav.push({ href: "/admin", label: { uz: "Admin panel", en: "Admin panel" }, current: false });
+  }
   const data = { site: { name: c.site.name, logo: c.site.logo, footer: c.site.footer }, nav, page };
   html(sitePage(data, { title, description: description ?? c.site.description.uz, noindex, design: c.design, nonce: ctx.nonce }), status);
 }
@@ -12770,9 +12913,110 @@ function sitemap(ctx, c) {
   const base = origin(ctx.req);
   throw new Halt(200, `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${base}${u}</loc></url>`).join("")}</urlset>`, { "Content-Type": "application/xml; charset=utf-8" });
 }
-function publicRoute(ctx, p) {
-  if (!["GET", "HEAD"].includes(ctx.req.method)) throw new Halt(405, "", { Allow: "GET, HEAD" });
+var pubFlash = (ctx, msg, type = "ok") => {
+  (ctx.session.pubFlash ??= []).push([type, msg]);
+};
+var popFlash = (ctx) => {
+  const f = ctx.session.pubFlash ?? [];
+  delete ctx.session.pubFlash;
+  return f;
+};
+var STATUS_LABELS = { new: { uz: "Yangi", en: "New" }, review: { uz: "Ko‘rib chiqilmoqda", en: "In review" }, done: { uz: "Hal qilindi", en: "Resolved" } };
+async function publicAuthRoute(ctx, c, p) {
+  ctx.res.setHeader("Cache-Control", "no-store");
+  startSession(ctx);
+  if (ctx.post) {
+    ctx.form = parseForm(ctx.req.headers["content-type"], await readBody(ctx.req, 64 * 1024));
+    checkCsrf(ctx, ctx.field("_csrf"));
+  }
+  const name = c.site.name.uz;
+  if (p === "logout") {
+    if (ctx.post) {
+      log(ctx, "Tizimdan chiqdi");
+      newSession(ctx);
+    }
+    redirectTo("/");
+  }
+  const current = currentUser(ctx);
+  if (p === "login") {
+    if (current) redirectTo(current.role === "user" ? "/profile" : "/admin");
+    if (ctx.post) {
+      const uname = ctx.field("username").trim(), pw = ctx.field("password"), key = `pub_login:${ctx.ip}`;
+      if (tooMany(key, 8)) {
+        pubFlash(ctx, "Juda ko‘p muvaffaqiyatsiz urinish. 15 daqiqadan keyin qayta urinib ko‘ring.", "err");
+      } else {
+        const u = get("SELECT * FROM users WHERE username=? AND active=1", uname);
+        const ok = await verifyPassword(pw, u?.password ?? await dummyHash());
+        if (!u || !ok) {
+          addAttempt(key);
+          pubFlash(ctx, "Login yoki parol noto‘g‘ri.", "err");
+        } else {
+          clearAttempts(key);
+          if (u.role !== "user" && u.totp) {
+            ctx.session.pending = { uid: u.id, until: now() + 300 };
+            redirectTo("/admin/2fa");
+          }
+          loginUser(ctx, u);
+          redirectTo(u.role === "user" ? "/profile" : "/admin");
+        }
+      }
+    }
+    renderPage(ctx, c, { view: "login", csrf: ctx.session.csrf, msgs: popFlash(ctx), username: ctx.field("username") }, { title: `Kirish — ${name}`, active: "login", noindex: true });
+  }
+  if (p === "register") {
+    if (current) redirectTo(current.role === "user" ? "/profile" : "/admin");
+    if (ctx.post) {
+      const uname = ctx.field("username").trim(), pw = ctx.field("password"), pw2 = ctx.field("password2"), key = `register:${ctx.ip}`;
+      if (tooMany(key, 8)) {
+        pubFlash(ctx, "Juda ko‘p urinish. Keyinroq qayta urinib ko‘ring.", "err");
+      } else if (!/^[A-Za-z0-9_.-]{4,40}$/.test(uname)) {
+        pubFlash(ctx, "Login 4–40 ta lotin harfi, raqam yoki _ . - belgilaridan iborat bo‘lsin.", "err");
+      } else if (len(pw) < 8 || pw.length > 200) {
+        pubFlash(ctx, "Parol kamida 8 ta belgidan iborat bo‘lsin.", "err");
+      } else if (pw !== pw2) {
+        pubFlash(ctx, "Parollar mos kelmadi.", "err");
+      } else if (get("SELECT 1 x FROM users WHERE username=?", uname)) {
+        pubFlash(ctx, "Bu login band. Boshqa login tanlang.", "err");
+      } else {
+        addAttempt(key);
+        const hash = await hashPassword(pw);
+        const r = run("INSERT INTO users(username,password,role,created) VALUES(?,?,'user',?)", uname, hash, now());
+        const u = get("SELECT * FROM users WHERE id=?", r.lastInsertRowid);
+        loginUser(ctx, u);
+        pubFlash(ctx, "Muvaffaqiyatli ro‘yxatdan o‘tdingiz! Endi ariza qoldirishingiz mumkin.");
+        redirectTo("/profile");
+      }
+    }
+    renderPage(ctx, c, { view: "register", csrf: ctx.session.csrf, msgs: popFlash(ctx), username: ctx.field("username") }, { title: `Ro‘yxatdan o‘tish — ${name}`, active: "register", noindex: true });
+  }
+  if (p === "profile") {
+    if (!current) redirectTo("/login");
+    if (ctx.post) {
+      const subject = cleanText(ctx.field("subject"), 150);
+      const phone = cleanText(ctx.field("phone"), 40);
+      const message = cleanText(ctx.field("message"), 2e3, true);
+      if (len(subject) < 3) pubFlash(ctx, "Ariza mavzusini kamida 3 ta belgi bilan kiriting.", "err");
+      else if (len(message) < 5) pubFlash(ctx, "Ariza matnini kamida 5 ta belgi bilan kiriting.", "err");
+      else {
+        const t = now();
+        run("INSERT INTO applications(uid,subject,phone,message,status,reply,created,updated) VALUES(?,?,?,?,'new','',?,?)", current.id, subject, phone, message, t, t);
+        log(ctx, `Ariza yubordi: ${subject}`);
+        pubFlash(ctx, "Arizangiz qabul qilindi!");
+        redirectTo("/profile");
+      }
+    }
+    const items = all("SELECT id,subject,phone,message,status,reply,created FROM applications WHERE uid=? ORDER BY id DESC LIMIT 100", current.id).map((r) => ({ ...r, date: when(r.created), statusLabel: STATUS_LABELS[r.status] ?? STATUS_LABELS.new }));
+    renderPage(ctx, c, { view: "profile", csrf: ctx.session.csrf, msgs: popFlash(ctx), user: { username: current.username, role: current.role }, items }, { title: `Profil — ${name}`, active: "profile", noindex: true });
+  }
+}
+async function publicRoute(ctx, p) {
   const c = content();
+  if (["login", "register", "profile", "logout"].includes(p)) {
+    if (!["GET", "HEAD", "POST"].includes(ctx.req.method)) throw new Halt(405, "", { Allow: "GET, HEAD, POST" });
+    await publicAuthRoute(ctx, c, p);
+    return;
+  }
+  if (!["GET", "HEAD"].includes(ctx.req.method)) throw new Halt(405, "", { Allow: "GET, HEAD" });
   const name = c.site.name.uz;
   if (p === "") {
     const latest = c.site.show_latest_news ? all(`SELECT * FROM entries WHERE kind='post' AND ${liveWhere()} ORDER BY pinned DESC, published_at DESC LIMIT 3`).map(row).map(card) : [];
@@ -12846,6 +13090,7 @@ function adminPage(ctx, title, body, user = null, active = "", status = 200) {
     ["posts", "Yangiliklar va postlar"],
     ["pages", "Sahifalar"],
     ["media", "Media kutubxona"],
+    ["applications", "Arizalar"],
     ...user?.role === "admin" ? [["site", "Saytni tahrirlash"], ["users", "Foydalanuvchilar"], ["backup", "Zaxira nusxa"], ["log", "Harakatlar jurnali"]] : [],
     ["account", "Mening hisobim"],
     ["help", "Yordam"]
@@ -13325,14 +13570,76 @@ async function account(ctx, user) {
     ] })
   ] }), u, "account");
 }
-async function users(ctx, u) {
+function users(ctx, u) {
+  return usersPage(ctx, u);
+}
+function applications(ctx, u) {
+  const STATUS = { new: ["Yangi", "lime"], review: ["Ko‘rib chiqilmoqda", "blue"], done: ["Hal qilindi", "green"] };
+  if (ctx.post) {
+    const id = parseInt(ctx.field("id"), 10) || 0;
+    const act = ctx.field("act");
+    if (act === "delete") {
+      run("DELETE FROM applications WHERE id=?", id);
+      log2(ctx, `Arizani o‘chirdi (#${id})`);
+      flash(ctx, "Ariza o‘chirildi.");
+    } else if (act === "save") {
+      const st = Object.hasOwn(STATUS, ctx.field("status")) ? ctx.field("status") : "new";
+      const reply = cleanText(ctx.field("reply"), 2e3, true);
+      run("UPDATE applications SET status=?, reply=?, updated=? WHERE id=?", st, reply, now(), id);
+      log2(ctx, `Arizani yangiladi (#${id})`);
+      flash(ctx, "Ariza holati va javob saqlandi.");
+    }
+    go("applications");
+  }
+  const rows = all("SELECT a.*, u.username FROM applications a LEFT JOIN users u ON u.id=a.uid ORDER BY a.id DESC LIMIT 200");
+  adminPage(ctx, "Foydalanuvchi arizalari", rows.length ? rows.map((r) => {
+    const [label, color] = STATUS[r.status] ?? STATUS.new;
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("details", { className: "panel", open: r.status === "new", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("summary", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("b", { children: [
+          "#",
+          r.id,
+          " · ",
+          r.subject
+        ] }),
+        " — ",
+        r.username || "Noma’lum",
+        " ",
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Badge, { color, children: label }),
+        " ",
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: when(r.created) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { children: "Telefon:" }),
+        " ",
+        r.phone || "—"
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { style: { whiteSpace: "pre-wrap" }, children: r.message }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(Form, { ctx, to: "applications", className: "narrow", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("input", { type: "hidden", name: "id", value: r.id }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { children: [
+          "Holati",
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("select", { name: "status", defaultValue: r.status, children: Object.entries(STATUS).map(([k, [v]]) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: k, children: v }, k)) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { children: [
+          "Javob matni",
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("textarea", { name: "reply", rows: "3", defaultValue: r.reply, placeholder: "Foydalanuvchiga javob yozing..." })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { className: "b", name: "act", value: "save", children: "Saqlash" }),
+        " ",
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { className: "b danger", name: "act", value: "delete", children: "O‘chirish" })
+      ] })
+    ] }, r.id);
+  }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("section", { className: "panel", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: "Hozircha arizalar yo‘q." }) }), u, "applications");
+}
+async function usersPage(ctx, u) {
   if (ctx.post) {
     const act = ctx.field("act");
     if (!await confirmPassword(u, ctx.field("current"))) {
       flash(ctx, "O‘zingizning parolingiz noto‘g‘ri kiritildi.", "err");
       go("users");
     }
-    const role = ctx.field("role") === "admin" ? "admin" : "editor";
+    const role = ["admin", "editor", "user"].includes(ctx.field("role")) ? ctx.field("role") : "editor";
     const pw = ctx.field("password");
     if (act === "add") {
       const name = ctx.field("username").trim();
@@ -13374,6 +13681,7 @@ async function users(ctx, u) {
   const Roles = ({ selected }) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { children: [
     "Roli",
     /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("select", { name: "role", defaultValue: selected, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: "user", children: "Foydalanuvchi: faqat ariza qoldirish" }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: "editor", children: "Muharrir: yangiliklar, sahifalar, fayllar" }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: "admin", children: "Administrator: hamma narsa" })
     ] })
@@ -13384,7 +13692,7 @@ async function users(ctx, u) {
       /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("summary", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { children: t.username }),
         " — ",
-        t.role === "admin" ? "Administrator" : "Muharrir",
+        t.role === "admin" ? "Administrator" : t.role === "editor" ? "Muharrir" : "Foydalanuvchi",
         t.active ? null : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
           " ",
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Badge, { color: "red", children: "Bloklangan" })
@@ -14180,6 +14488,7 @@ var ROUTES = {
   site,
   "site/edit": siteEdit,
   "site/history": history,
+  applications,
   users,
   account,
   backup,
@@ -14217,7 +14526,11 @@ async function adminRoute(ctx, p) {
       log(ctx, "Tizimdan chiqdi");
       newSession(ctx);
     }
-    redirectTo(aurl("login"));
+    redirectTo(u.role === "user" ? "/" : aurl("login"));
+  }
+  if (!["admin", "editor"].includes(u.role)) {
+    if (p.startsWith("media/")) json({ error: "Ruxsat yo‘q." }, 403);
+    throw new Halt(403, '<!DOCTYPE html><meta charset="utf-8"><title>Ruxsat yo‘q</title><p>Oddiy foydalanuvchilar admin panelga kira olmaydi. <a href="/profile">Profilga o‘tish</a> · <a href="/">Bosh sahifa</a></p>', { "Content-Type": "text/html; charset=utf-8" });
   }
   if (ADMIN_ONLY.has(p.split("/")[0]) && u.role !== "admin") adminPage(ctx, "Ruxsat yo‘q", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: "Bu bo‘lim faqat administrator uchun." }), u, "", 403);
   if (!Object.hasOwn(ROUTES, p)) adminPage(ctx, "Sahifa topilmadi", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("a", { className: "b", href: aurl(), children: "Bosh panelga qaytish" }) }), u, "", 404);
@@ -14262,7 +14575,7 @@ var server = http.createServer(async (req, res) => {
       arg: (k) => url.searchParams.get(k) ?? ""
     };
     if (p === "admin" || p.startsWith("admin/")) await adminRoute(ctx, p.slice(6));
-    else publicRoute(ctx, p);
+    else await publicRoute(ctx, p);
     if (!res.headersSent) throw new Error("Javob qaytarilmadi");
   } catch (e) {
     if (e instanceof Halt) {

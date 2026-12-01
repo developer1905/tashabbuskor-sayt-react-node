@@ -34,7 +34,7 @@ export function adminPage(ctx, title, body, user = null, active = '', status = 2
   const messages = ctx.session.flash ?? [];
   delete ctx.session.flash;
   const msgs = messages.map(([type, m], i) => <div key={i} className={`msg ${type}`} role="status">{m}</div>);
-  const menu = [['', 'Bosh panel'], ['posts', 'Yangiliklar va postlar'], ['pages', 'Sahifalar'], ['media', 'Media kutubxona'],
+  const menu = [['', 'Bosh panel'], ['posts', 'Yangiliklar va postlar'], ['pages', 'Sahifalar'], ['media', 'Media kutubxona'], ['applications', 'Arizalar'],
     ...(user?.role === 'admin' ? [['site', 'Saytni tahrirlash'], ['users', 'Foydalanuvchilar'], ['backup', 'Zaxira nusxa'], ['log', 'Harakatlar jurnali']] : []),
     ['account', 'Mening hisobim'], ['help', 'Yordam']];
   const page = (

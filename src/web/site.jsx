@@ -173,6 +173,78 @@ function News({ p }) {
     <p><a className="btn ghost" href="/"><T v={{ uz: '← Bosh sahifaga qaytish', en: '← Back to home' }} /></a></p>
   </div></section>;
 }
+function FlashList({ msgs }) {
+  if (!msgs?.length) return null;
+  return <div className="flash-list">{msgs.map(([t, m], i) => <div key={i} className={`flash ${t}`} role="status">{m}</div>)}</div>;
+}
+function LoginView({ p }) {
+  return <section><div className="w auth-wrap"><div className="auth-card">
+    <h2><T v={{ uz: 'Tizimga kirish', en: 'Sign in' }} /></h2>
+    <p className="intro"><T v={{ uz: 'Ariza qoldirish uchun hisobingizga kiring. Administratorlar ham shu yerdan kirishi mumkin.', en: 'Sign in to submit an application.' }} /></p>
+    <FlashList msgs={p.msgs} />
+    <form method="post" action="/login" className="pub-form">
+      <input type="hidden" name="_csrf" value={p.csrf} />
+      <label><T v={{ uz: 'Login', en: 'Username' }} /><input type="text" name="username" required autoComplete="username" defaultValue={p.username} /></label>
+      <label><T v={{ uz: 'Parol', en: 'Password' }} /><input type="password" name="password" required autoComplete="current-password" /></label>
+      <button className="btn"><T v={{ uz: 'Kirish', en: 'Sign in' }} /></button>
+    </form>
+    <p className="auth-alt"><T v={{ uz: 'Hisobingiz yo‘qmi?', en: 'No account yet?' }} /> <a href="/register"><T v={{ uz: 'Ro‘yxatdan o‘tish', en: 'Register' }} /></a></p>
+    <p><a className="btn ghost" href="/"><T v={{ uz: '← Bosh sahifaga qaytish', en: '← Back to home' }} /></a></p>
+  </div></div></section>;
+}
+function RegisterView({ p }) {
+  return <section><div className="w auth-wrap"><div className="auth-card">
+    <h2><T v={{ uz: 'Ro‘yxatdan o‘tish', en: 'Register' }} /></h2>
+    <p className="intro"><T v={{ uz: 'Ariza qoldirish uchun shaxsiy profil yarating.', en: 'Create a personal profile to submit applications.' }} /></p>
+    <FlashList msgs={p.msgs} />
+    <form method="post" action="/register" className="pub-form">
+      <input type="hidden" name="_csrf" value={p.csrf} />
+      <label><T v={{ uz: 'Login (4–40 ta lotin harfi yoki raqam)', en: 'Username' }} /><input type="text" name="username" required autoComplete="username" defaultValue={p.username} /></label>
+      <label><T v={{ uz: 'Parol (kamida 8 ta belgi)', en: 'Password (min 8 chars)' }} /><input type="password" name="password" required autoComplete="new-password" /></label>
+      <label><T v={{ uz: 'Parolni takrorlang', en: 'Confirm password' }} /><input type="password" name="password2" required autoComplete="new-password" /></label>
+      <button className="btn"><T v={{ uz: 'Ro‘yxatdan o‘tish', en: 'Create account' }} /></button>
+    </form>
+    <p className="auth-alt"><T v={{ uz: 'Allaqachon hisobingiz bormi?', en: 'Already have an account?' }} /> <a href="/login"><T v={{ uz: 'Kirish', en: 'Sign in' }} /></a></p>
+    <p><a className="btn ghost" href="/"><T v={{ uz: '← Bosh sahifaga qaytish', en: '← Back to home' }} /></a></p>
+  </div></div></section>;
+}
+function ProfileView({ p }) {
+  return <section><div className="w">
+    <div className="prof-head">
+      <div><h2><T v={{ uz: `Shaxsiy profil: ${p.user.username}`, en: `Profile: ${p.user.username}` }} /></h2>
+        <p><T v={{ uz: 'Bu yerdan markazga ariza yuborishingiz va javoblarini kuzatishingiz mumkin.', en: 'Submit applications and track replies here.' }} /></p></div>
+      <div className="prof-actions">
+        {p.user.role !== 'user' && <a className="btn o" href="/admin"><T v={{ uz: 'Admin panelga o‘tish', en: 'Go to Admin' }} /></a>}
+        <form method="post" action="/logout" className="inline-form"><input type="hidden" name="_csrf" value={p.csrf} /><button className="btn ghost"><T v={{ uz: 'Chiqish', en: 'Sign out' }} /></button></form>
+      </div>
+    </div>
+    <FlashList msgs={p.msgs} />
+    <div className="prof-grid">
+      <div className="auth-card">
+        <h3><T v={{ uz: 'Yangi ariza qoldirish', en: 'Submit an application' }} /></h3>
+        <form method="post" action="/profile" className="pub-form">
+          <input type="hidden" name="_csrf" value={p.csrf} />
+          <label><T v={{ uz: 'Ariza mavzusi', en: 'Subject' }} /><input type="text" name="subject" required maxLength={150} placeholder="Masalan: To‘garakka yozilish" /></label>
+          <label><T v={{ uz: 'Telefon raqamingiz', en: 'Phone number' }} /><input type="tel" name="phone" maxLength={40} placeholder="+998 90 123 45 67" /></label>
+          <label><T v={{ uz: 'Ariza matni', en: 'Message' }} /><textarea name="message" rows={5} required maxLength={2000} placeholder="Murojaatingizni batafsil yozing..." /></label>
+          <button className="btn"><T v={{ uz: 'Ariza yuborish', en: 'Send application' }} /></button>
+        </form>
+      </div>
+      <div>
+        <h3><T v={{ uz: 'Mening arizalarim', en: 'My applications' }} /></h3>
+        {p.items.length ? <ul className="app-list">{p.items.map((a) => (
+          <li className="app-card" key={a.id}>
+            <div className="app-top"><strong>{a.subject}</strong><span className={`st st-${a.status}`}><T v={a.statusLabel} /></span></div>
+            <p className="app-meta">{a.date}{a.phone ? ` · ${a.phone}` : ''}</p>
+            <p className="app-msg">{a.message}</p>
+            {a.reply && <div className="app-reply"><b><T v={{ uz: 'Markaz javobi:', en: 'Reply:' }} /></b> {a.reply}</div>}
+          </li>
+        ))}</ul> : <p className="todo"><T v={{ uz: 'Hozircha yuborilgan arizalar yo‘q.', en: 'No applications submitted yet.' }} /></p>}
+      </div>
+    </div>
+    <p><a className="btn ghost" href="/"><T v={{ uz: '← Bosh sahifaga qaytish', en: '← Back to home' }} /></a></p>
+  </div></section>;
+}
 const VIEWS = {
   home: Home,
   section: ({ p }) => <Section s={p.section}>{p.cards.length > 0 && <div className="more-posts"><PostCards cards={p.cards} /></div>}<p><a className="btn ghost" href="/"><T v={{ uz: '← Bosh sahifaga qaytish', en: '← Back to home' }} /></a></p></Section>,
@@ -185,6 +257,9 @@ const VIEWS = {
       <a className="btn ghost" href="/"><T v={{ uz: '← Bosh sahifaga qaytish', en: '← Back to home' }} /></a>
     </p>
   </div></section>,
+  login: LoginView,
+  register: RegisterView,
+  profile: ProfileView,
   missing: () => <section><div className="w"><h2><T v={{ uz: 'Sahifa topilmadi', en: 'Page not found' }} /></h2><p><a className="btn" href="/"><T v={{ uz: '← Bosh sahifaga qaytish', en: '← Back to home' }} /></a></p></div></section>,
 };
 

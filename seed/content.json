@@ -1,0 +1,1288 @@
+{
+ "site": {
+  "name": {
+   "uz": "Navoiy viloyati “Tashabbuskor yoshlar markazi” jamoat birlashmasi",
+   "en": "“Initiative youth center” public association of Navoi Region"
+  },
+  "logo": "media/logo.png",
+  "page_title": "Navoiy viloyati “Tashabbuskor yoshlar markazi” jamoat birlashmasi",
+  "description": {
+   "uz": "",
+   "en": ""
+  },
+  "footer": {
+   "uz": "© 2026 Navoiy viloyati “Tashabbuskor yoshlar markazi” jamoat birlashmasi",
+   "en": "© 2026 “Initiative youth center” public association of Navoi Region"
+  },
+  "show_latest_news": false,
+  "news_menu": {
+   "uz": "Yangiliklar",
+   "en": "News"
+  }
+ },
+ "hero": {
+  "line1": {
+   "uz": "Bir g‘oya.",
+   "en": "One idea."
+  },
+  "line2": {
+   "uz": "Bir maqsad.",
+   "en": "One goal."
+  },
+  "accent": {
+   "uz": "Birgalikda!",
+   "en": "Together!"
+  },
+  "text": {
+   "uz": "G‘oyang bormi? Navoiylik yoshlarning tashabbusi, bilimi va yetakchiligini birga rivojlantiramiz.",
+   "en": "Got an idea? Together we grow the initiative, knowledge and leadership of young people in Navoi."
+  },
+  "button1": {
+   "uz": "Bizga qo‘shiling",
+   "en": "Join us"
+  },
+  "url1": "https://t.me/NavoiyTashabbuskorYoshlarMarNNT",
+  "button2": {
+   "uz": "Nima qilyapmiz?",
+   "en": "See what we do"
+  },
+  "url2": "#projects",
+  "chips": [
+   {
+    "icon": "chip",
+    "text": {
+     "uz": "Sun’iy intellekt",
+     "en": "AI"
+    }
+   },
+   {
+    "icon": "book",
+    "text": {
+     "uz": "Kitobxonlik",
+     "en": "Reading"
+    }
+   },
+   {
+    "icon": "leaf",
+    "text": {
+     "uz": "Ekologiya",
+     "en": "Ecology"
+    }
+   },
+   {
+    "icon": "sport",
+    "text": {
+     "uz": "Sport",
+     "en": "Sport"
+    }
+   }
+  ],
+  "ticker": [
+   {
+    "icon": "lead",
+    "text": {
+     "uz": "Yoshlar yetakchiligi",
+     "en": "Youth leadership"
+    }
+   },
+   {
+    "icon": "law",
+    "text": {
+     "uz": "Yoshlar siyosati va hamkorlik",
+     "en": "Youth policy and partnership"
+    }
+   },
+   {
+    "icon": "book",
+    "text": {
+     "uz": "Ta’lim va texnologiyalar",
+     "en": "Education and technology"
+    }
+   },
+   {
+    "icon": "care",
+    "text": {
+     "uz": "Ijtimoiy ko‘mak va inklyuziya",
+     "en": "Social support and inclusion"
+    }
+   },
+   {
+    "icon": "shield",
+    "text": {
+     "uz": "Profilaktika va psixologik ko‘mak",
+     "en": "Prevention and psychosocial support"
+    }
+   },
+   {
+    "icon": "biz",
+    "text": {
+     "uz": "Tadbirkorlik",
+     "en": "Entrepreneurship"
+    }
+   },
+   {
+    "icon": "sport",
+    "text": {
+     "uz": "Sport",
+     "en": "Sport"
+    }
+   },
+   {
+    "icon": "leaf",
+    "text": {
+     "uz": "Ekologiya va ma’naviyat",
+     "en": "Environment and culture"
+    }
+   }
+  ]
+ },
+ "facts": [
+  {
+   "label": {
+    "uz": "Davlat ro‘yxati",
+    "en": "Registration"
+   },
+   "value": {
+    "uz": "490-son, 2022-yil 7-mart",
+    "en": "No. 490, 7 March 2022"
+   }
+  },
+  {
+   "label": {
+    "uz": "Huquqiy shakli",
+    "en": "Legal form"
+   },
+   "value": {
+    "uz": "Jamoat birlashmasi (NNT)",
+    "en": "Public association (NGO)"
+   }
+  },
+  {
+   "label": {
+    "uz": "Faoliyat hududi",
+    "en": "Area of operation"
+   },
+   "value": {
+    "uz": "Navoiy viloyati",
+    "en": "Navoi Region"
+   }
+  },
+  {
+   "label": {
+    "uz": "STIR / TIN",
+    "en": "STIR / TIN"
+   },
+   "value": {
+    "uz": "207346025",
+    "en": "207346025"
+   }
+  }
+ ],
+ "design": {
+  "navy": "#071f5c",
+  "blue": "#0a78bd",
+  "green": "#337a0c",
+  "lime": "#a8dc2c",
+  "custom_css": ""
+ },
+ "sections": [
+  {
+   "id": "about",
+   "type": "about",
+   "menu": {
+    "uz": "Markaz haqida",
+    "en": "About"
+   },
+   "bg": false,
+   "visible": true,
+   "in_menu": true,
+   "data": {
+    "title": {
+     "uz": "Biz kimmiz?",
+     "en": "Who we are"
+    },
+    "mission": {
+     "uz": "Yoshlar muammolarini davlat va nodavlat tashkilotlar bilan hamkorlikda hal qilishga ko‘maklashish, ularni har tomonlama qo‘llab-quvvatlash va jamiyat hayotidagi rolini oshirish.",
+     "en": "To help solve young people’s problems together with state and non-state organisations, support their all-round development and strengthen their role in society."
+    },
+    "paragraphs": [
+     {
+      "text": {
+       "uz": "Navoiy viloyati “Tashabbuskor yoshlar markazi” jamoat birlashmasi (keyingi o‘rinlarda — Markaz) 2022-yilda davlat ro‘yxatidan o‘tgan nodavlat notijorat tashkilotidir. Faoliyat hududi — Navoiy viloyati.",
+       "en": "“Initiative youth center” public association of Navoi Region (the Center) is a non-governmental, non-profit organisation registered in 2022. It operates in Navoi Region."
+      }
+     },
+     {
+      "text": {
+       "uz": "Faoliyatimiz ixtiyoriylik, a’zolarning teng huquqliligi, o‘zini o‘zi boshqarish, qonuniylik va oshkoralik tamoyillariga asoslanadi.",
+       "en": "Our work rests on voluntary participation, equal rights of members, self-governance, legality and openness."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "goals",
+   "type": "goals",
+   "menu": {
+    "uz": "Maqsadlar",
+    "en": "Goals"
+   },
+   "bg": true,
+   "visible": true,
+   "in_menu": true,
+   "data": {
+    "title": {
+     "uz": "Nimaga intilamiz?",
+     "en": "What we aim for"
+    },
+    "intro": {
+     "uz": "Yetti maqsad, bitta g‘oya: har bir yoshning imkoniyati ochilsin.",
+     "en": "Seven goals, one idea: every young person deserves a chance to grow."
+    },
+    "items": [
+     {
+      "title": {
+       "uz": "Kitob — kelajak kaliti",
+       "en": "Books open the future"
+      },
+      "text": {
+       "uz": "Tili, dini va kelib chiqishidan qat’i nazar, har bir tashabbuskor yoshni kitobga oshno qilish.",
+       "en": "Getting every proactive young person reading, whatever their language, religion or background."
+      },
+      "scene": "book"
+     },
+     {
+      "title": {
+       "uz": "Bilimli va ongli avlod",
+       "en": "A sharp, informed generation"
+      },
+      "text": {
+       "uz": "Yoshlarning bilimi, huquqiy madaniyati va siyosiy ongini oshirish.",
+       "en": "Growing knowledge, legal literacy and civic-political awareness."
+      },
+      "scene": "mind"
+     },
+     {
+      "title": {
+       "uz": "Sport bilan do‘stlashamiz",
+       "en": "Get active"
+      },
+      "text": {
+       "uz": "Yoshlarni sport va sog‘lom hayotga jalb qilish.",
+       "en": "Bringing young people into sport and healthy living."
+      },
+      "scene": "sport"
+     },
+     {
+      "title": {
+       "uz": "Tabiatni birga asraymiz",
+       "en": "Care for nature together"
+      },
+      "text": {
+       "uz": "Ekologik madaniyatni shakllantirish va atrof-muhitga befarq bo‘lmaslikka undash.",
+       "en": "Building green habits and care for our surroundings."
+      },
+      "scene": "leaf"
+     },
+     {
+      "title": {
+       "uz": "Kelajak kasblari sari",
+       "en": "Skills for future jobs"
+      },
+      "text": {
+       "uz": "Sun’iy intellekt, dasturlash va raqamli texnologiyalarni o‘rganish uchun barcha imkoniyatlarimizni ishga solish.",
+       "en": "Putting all our capacity into learning AI, programming and digital technology."
+      },
+      "scene": "chip"
+     },
+     {
+      "title": {
+       "uz": "Har bir iste’dod muhim",
+       "en": "Every talent counts"
+      },
+      "text": {
+       "uz": "Olis hududlardagi iqtidorli yoshlarni topish, rag‘batlantirish va o‘zini ko‘rsatishiga yordam berish.",
+       "en": "Finding talented young people in remote areas and helping them shine."
+      },
+      "scene": "star"
+     },
+     {
+      "title": {
+       "uz": "Vatan uchun birlashamiz",
+       "en": "United for our country"
+      },
+      "text": {
+       "uz": "Yoshlarni vatanparvarlik ruhida tarbiyalash va bir maqsad yo‘lida birlashtirish.",
+       "en": "Nurturing patriotism and bringing young people together around one goal."
+      },
+      "scene": "flag"
+     }
+    ],
+    "join_title": {
+     "uz": "Siz ham qo‘shiling!",
+     "en": "Join us!"
+    },
+    "join_text": {
+     "uz": "G‘oyalarni birga amalga oshiramiz.",
+     "en": "Let’s turn ideas into action together."
+    },
+    "join_button": {
+     "uz": "Biz bilan bog‘lanish",
+     "en": "Contact us"
+    },
+    "join_url": "#contact",
+    "join_scene": "join"
+   }
+  },
+  {
+   "id": "areas",
+   "type": "areas",
+   "menu": {
+    "uz": "Yo‘nalishlar",
+    "en": "Focus areas"
+   },
+   "bg": false,
+   "visible": true,
+   "in_menu": true,
+   "data": {
+    "title": {
+     "uz": "Nimalar bilan shug‘ullanamiz?",
+     "en": "What we work on"
+    },
+    "intro": {
+     "uz": "Sakkizta yo‘nalish. Batafsil bilish uchun tugmani bosing.",
+     "en": "Eight areas. Tap a button to learn more."
+    },
+    "view_button": {
+     "uz": "Vazifalarni ko‘rish",
+     "en": "View tasks"
+    },
+    "tasks_title": {
+     "uz": "Ustavimiz bo‘yicha vazifalar",
+     "en": "Our tasks under the charter"
+    },
+    "target_label": {
+     "uz": "Maqsadli guruh:",
+     "en": "Target group:"
+    },
+    "close_button": {
+     "uz": "Yopish",
+     "en": "Close"
+    },
+    "items": [
+     {
+      "title": {
+       "uz": "Yoshlar yetakchiligi",
+       "en": "Youth leadership"
+      },
+      "text": {
+       "uz": "Yoshlarning g‘oya va tashabbuslarini qo‘llab-quvvatlash orqali yetakchilik salohiyatini shakllantirishga ko‘maklashish.",
+       "en": "Helping young people build leadership capacity by supporting their ideas and initiatives."
+      },
+      "scene": "lead",
+      "tasks": [
+       {
+        "text": {
+         "uz": "Tashabbuskor yoshlarni jalb qilish va ularning g‘oyalarini rivojlantirish",
+         "en": "Engaging proactive young people and developing their ideas"
+        }
+       },
+       {
+        "text": {
+         "uz": "Olis hududlardagi iste’dodli yigit-qizlarni aniqlash va rag‘batlantirish",
+         "en": "Identifying and encouraging talented young people in remote areas"
+        }
+       },
+       {
+        "text": {
+         "uz": "Yoshlarning ijtimoiy, iqtisodiy va madaniy hayotdagi rolini oshirish",
+         "en": "Strengthening the role of youth in social, economic and cultural life"
+        }
+       }
+      ],
+      "target": {
+       "uz": "Yoshlar, jumladan olis hududlarda yashovchilar",
+       "en": "Young people, including those in remote areas"
+      }
+     },
+     {
+      "title": {
+       "uz": "Yoshlar siyosati va hamkorlik",
+       "en": "Youth policy and partnership"
+      },
+      "text": {
+       "uz": "Yoshlarga oid masalalarni hal etishda davlat organlari va nodavlat tashkilotlar bilan samarali hamkorlikni yo‘lga qo‘yish.",
+       "en": "Building effective cooperation with public bodies and non-state organisations on youth issues."
+      },
+      "scene": "law",
+      "tasks": [
+       {
+        "text": {
+         "uz": "Yoshlarga oid normativ-huquqiy bazani takomillashtirish bo‘yicha takliflar ishlab chiqish",
+         "en": "Preparing proposals to improve youth-related legislation"
+        }
+       },
+       {
+        "text": {
+         "uz": "Huquqiy madaniyat va siyosiy ongni oshirishga qaratilgan tanlovlar o‘tkazish",
+         "en": "Holding contests that build legal literacy and civic-political awareness"
+        }
+       },
+       {
+        "text": {
+         "uz": "Yoshlar muammolarini hamkorlikda hal etish choralarini ko‘rish",
+         "en": "Working with partners to address problems facing young people"
+        }
+       }
+      ],
+      "target": {
+       "uz": "Yoshlar va hamkor tashkilotlar",
+       "en": "Young people and partner organisations"
+      }
+     },
+     {
+      "title": {
+       "uz": "Ta’lim va texnologiyalar",
+       "en": "Education and technology"
+      },
+      "text": {
+       "uz": "Zamonaviy bilim va raqamli ko‘nikmalardan foydalanish imkoniyatini kengaytirishga intilish.",
+       "en": "Working to widen access to modern knowledge and digital skills."
+      },
+      "scene": "book",
+      "tasks": [
+       {
+        "text": {
+         "uz": "Sun’iy intellekt va kelajak kasblari bo‘yicha yoshlar, imkoniyati cheklangan shaxslar va keng jamoatchilikni jalb qilish",
+         "en": "Engaging youth, people with disabilities and the wider public in AI and future professions"
+        }
+       },
+       {
+        "text": {
+         "uz": "Zakovat, debat, kitobxonlik va boshqa intellektual tanlovlar tashkil etish",
+         "en": "Organising quizzes, debates, reading and other intellectual contests"
+        }
+       },
+       {
+        "text": {
+         "uz": "To‘garaklar, til o‘rganish markazlari va kutubxonalar tashkil etish",
+         "en": "Setting up clubs, language centres and libraries"
+        }
+       },
+       {
+        "text": {
+         "uz": "Kam ta’minlangan oila farzandlarining bilim olishiga ko‘maklashish",
+         "en": "Supporting education for children from low-income families"
+        }
+       }
+      ],
+      "target": {
+       "uz": "Yoshlar, imkoniyati cheklangan shaxslar, keng jamoatchilik",
+       "en": "Youth, people with disabilities, the wider public"
+      }
+     },
+     {
+      "title": {
+       "uz": "Ijtimoiy ko‘mak va inklyuziya",
+       "en": "Social support and inclusion"
+      },
+      "text": {
+       "uz": "Ijtimoiy himoyaga muhtoj aholi muammolarini mahalla va tegishli tashkilotlar bilan hamkorlikda hal etishga ko‘maklashish.",
+       "en": "Helping address the needs of vulnerable people together with mahalla communities and relevant organisations."
+      },
+      "scene": "care",
+      "tasks": [
+       {
+        "text": {
+         "uz": "Xotin-qizlar, muhtoj keksalar va boquvchisini yo‘qotganlarga ko‘maklashish",
+         "en": "Assisting women, older people in need and people who have lost a breadwinner"
+        }
+       },
+       {
+        "text": {
+         "uz": "Majburiy mehnat va odam savdosidan jabrlanganlarga ijtimoiy ko‘mak berish",
+         "en": "Providing social support to survivors of forced labour and human trafficking"
+        }
+       },
+       {
+        "text": {
+         "uz": "Xayriya faoliyati, maslahat va axborot xizmatlari",
+         "en": "Charitable work, advice and information services"
+        }
+       }
+      ],
+      "target": {
+       "uz": "Ijtimoiy himoyaga muhtoj aholi qatlamlari",
+       "en": "Vulnerable population groups"
+      }
+     },
+     {
+      "title": {
+       "uz": "Profilaktika va psixologik ko‘mak",
+       "en": "Prevention and psychosocial support"
+      },
+      "text": {
+       "uz": "Qiyin vaziyatga tushgan o‘smir va yoshlarning jamiyatga moslashishiga ko‘maklashish.",
+       "en": "Helping adolescents and young people in difficult circumstances find their place in society."
+      },
+      "scene": "shield",
+      "tasks": [
+       {
+        "text": {
+         "uz": "Nosog‘lom muhitdagi oilalar farzandlariga psixologik ko‘mak berish",
+         "en": "Psychological support for children from troubled family environments"
+        }
+       },
+       {
+        "text": {
+         "uz": "Profilaktik hisobdagi yoshlar bilan suhbatlar va hamkorlikda yo‘naltirish ishlari",
+         "en": "Dialogue and joint guidance for young people on prevention registers"
+        }
+       },
+       {
+        "text": {
+         "uz": "Yoshlarni zararli oqimlar va yot g‘oyalardan himoya qilishga qaratilgan hamkorlik",
+         "en": "Cooperation to protect young people from harmful movements and ideologies"
+        }
+       }
+      ],
+      "target": {
+       "uz": "O‘smirlar, yoshlar va ularning oilalari",
+       "en": "Adolescents, young people and their families"
+      }
+     },
+     {
+      "title": {
+       "uz": "Tadbirkorlik",
+       "en": "Entrepreneurship"
+      },
+      "text": {
+       "uz": "Aholining tadbirkorlik bilimlarini oshirish va o‘z faoliyatini boshlashiga ko‘maklashish.",
+       "en": "Building business knowledge and helping people start their own activity."
+      },
+      "scene": "biz",
+      "tasks": [
+       {
+        "text": {
+         "uz": "Yoshlarni xususiy tadbirkorlikka o‘qitish",
+         "en": "Business training for young people"
+        }
+       },
+       {
+        "text": {
+         "uz": "O‘z faoliyatini yo‘lga qo‘yishda ko‘maklashish",
+         "en": "Helping them get started"
+        }
+       },
+       {
+        "text": {
+         "uz": "Xotin-qizlar va keksalarni tadbirkorlikka jalb qilish va o‘qitish",
+         "en": "Engaging and training women and older people"
+        }
+       }
+      ],
+      "target": {
+       "uz": "Yoshlar, xotin-qizlar, keksalar",
+       "en": "Youth, women, older people"
+      }
+     },
+     {
+      "title": {
+       "uz": "Sport",
+       "en": "Sport"
+      },
+      "text": {
+       "uz": "Sportni targ‘ib qilish orqali yoshlar o‘rtasida sog‘lom turmush tarzini qo‘llab-quvvatlash.",
+       "en": "Supporting healthy lifestyles among young people through sport."
+      },
+      "scene": "sport",
+      "tasks": [
+       {
+        "text": {
+         "uz": "Milliy va xalqaro sport turlarini ommalashtirish",
+         "en": "Promoting national and international sports"
+        }
+       },
+       {
+        "text": {
+         "uz": "Viloyat darajasida musobaqalar tashkil etish",
+         "en": "Organising regional competitions"
+        }
+       },
+       {
+        "text": {
+         "uz": "Soha tashkilotlari bilan hamkorlik shartnomalari tuzish",
+         "en": "Concluding cooperation agreements with sports organisations"
+        }
+       }
+      ],
+      "target": {
+       "uz": "Yoshlar",
+       "en": "Young people"
+      }
+     },
+     {
+      "title": {
+       "uz": "Ekologiya va ma’naviyat",
+       "en": "Environment and culture"
+      },
+      "text": {
+       "uz": "Yoshlarda tabiatga mehr, ekologik mas’uliyat va ma’naviy madaniyatni rivojlantirish.",
+       "en": "Fostering care for nature, environmental responsibility and cultural values."
+      },
+      "scene": "leaf",
+      "tasks": [
+       {
+        "text": {
+         "uz": "Tabiat qo‘ynida uchrashuvlar va davra suhbatlari o‘tkazish",
+         "en": "Holding outdoor meetings and round tables"
+        }
+       },
+       {
+        "text": {
+         "uz": "Ekologik tanlov va viktorinalar tashkil etish",
+         "en": "Organising environmental contests and quizzes"
+        }
+       },
+       {
+        "text": {
+         "uz": "Ma’naviy-ma’rifiy ishlarni amalga oshirish",
+         "en": "Carrying out cultural and educational work"
+        }
+       }
+      ],
+      "target": {
+       "uz": "Yoshlar va o‘smirlar",
+       "en": "Young people and adolescents"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "projects",
+   "type": "projects",
+   "menu": {
+    "uz": "Loyihalar",
+    "en": "Projects"
+   },
+   "bg": true,
+   "visible": true,
+   "in_menu": true,
+   "data": {
+    "title": {
+     "uz": "Loyihalar va yangiliklar",
+     "en": "Projects and news"
+    },
+    "items": [
+     {
+      "date_label": {
+       "uz": "2026-yil oktabr · “Payshanba — yoshlar kuni”",
+       "en": "October 2026 · “Thursday is Youth Day”"
+      },
+      "title": {
+       "uz": "Tahliliy hisobotlar tayyorlashda sun’iy intellekt",
+       "en": "Using AI to prepare analytical reports"
+      },
+      "paragraphs": [
+       {
+        "text": {
+         "uz": "O‘zbekiston nodavlat notijorat tashkilotlari milliy assotsiatsiyasi (O‘zNNTMA) Navoiy viloyati hududiy bo‘linmasi hamda Navoiy viloyati “Tashabbuskor yoshlar markazi” jamoat birlashmasi hamkorligida amaliy tadbir tashkil etildi. U sun’iy intellekt vositalaridan tahliliy hisobotlar tayyorlashda foydalanish ko‘nikmalarini oshirishga bag‘ishlandi.",
+         "en": "The Navoi regional branch of the National Association of NGOs of Uzbekistan (NANNOUz) and the “Initiative youth center” public association of Navoi Region held a practical event on building skills in using AI tools to prepare analytical reports."
+        }
+       },
+       {
+        "text": {
+         "uz": "Ishtirokchilarga sun’iy intellekt vositalaridan samarali foydalanish, ma’lumotlarni tahlil qilish va tizimlashtirish hamda tahliliy hisobot tayyorlashda zamonaviy raqamli texnologiyalarni qo‘llash bo‘yicha amaliy bilim va ko‘nikmalar berildi.",
+         "en": "Participants gained practical knowledge and skills in using AI tools effectively, analysing and organising data, and applying modern digital technology to analytical reports."
+        }
+       }
+      ],
+      "photos": [
+       {
+        "image": "media/tadbir1.jpg",
+        "alt": {
+         "uz": "Tadbir ishtirokchilari davra stoli atrofida",
+         "en": "Participants around the table"
+        }
+       },
+       {
+        "image": "media/tadbir2.jpg",
+        "alt": {
+         "uz": "Sun’iy intellekt mavzusidagi mashg‘ulot",
+         "en": "Session on artificial intelligence"
+        }
+       },
+       {
+        "image": "media/tadbir3.jpg",
+        "alt": {
+         "uz": "Taqdimot jarayoni",
+         "en": "Presentation in progress"
+        }
+       },
+       {
+        "image": "media/tadbir4.jpg",
+        "alt": {
+         "uz": "Tadbir zali",
+         "en": "The event room"
+        }
+       },
+       {
+        "image": "media/tadbir5.jpg",
+        "alt": {
+         "uz": "Robototexnika modellari yonida suhbat",
+         "en": "Discussion beside robotics models"
+        }
+       },
+       {
+        "image": "media/tadbir6.jpg",
+        "alt": {
+         "uz": "Sun’iy intellekt vositalari taqdimoti",
+         "en": "Presentation of AI tools"
+        }
+       },
+       {
+        "image": "media/tadbir7.jpg",
+        "alt": {
+         "uz": "Ishtirokchilar savol-javob jarayonida",
+         "en": "Participants during discussion"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "course",
+   "type": "course",
+   "menu": {
+    "uz": "AI kurslari",
+    "en": "AI courses"
+   },
+   "bg": false,
+   "visible": true,
+   "in_menu": true,
+   "data": {
+    "title": {
+     "uz": "Sun’iy intellekt kurslariga marhamat!",
+     "en": "Join our AI courses"
+    },
+    "lead": {
+     "uz": "AI sizning ishingizni olmaydi, lekin AI’dan foydalana oladigan odam olishi mumkin.",
+     "en": "AI may not take your job, but a person who knows how to use AI might."
+    },
+    "text": {
+     "uz": "Bir necha soat sarflayotgan ishlaringizni sun’iy intellekt yordamida tezroq bajarishni o‘rganing. AI’ga shunchaki savol berish yetarli emas: to‘g‘ri prompt, to‘g‘ri vosita va to‘g‘ri strategiya kerak.",
+     "en": "Learn to use AI to speed up tasks that take you hours. Asking a question is not enough: you need the right prompt, tool and strategy."
+    },
+    "list_title": {
+     "uz": "Kursda siz nimalarni o‘rganasiz",
+     "en": "What you will learn"
+    },
+    "items": [
+     {
+      "text": {
+       "uz": "Sun’iy intellekt nima va qanday ishlashi",
+       "en": "What AI is and how it works"
+      }
+     },
+     {
+      "text": {
+       "uz": "ChatGPT bilan professional ishlash",
+       "en": "Using ChatGPT professionally"
+      }
+     },
+     {
+      "text": {
+       "uz": "Maxsus buyruq va kodlardan foydalanish",
+       "en": "Using special commands and codes"
+      }
+     },
+     {
+      "text": {
+       "uz": "Kuchli prompt yozish formulasi — Prompt Engineering",
+       "en": "Writing strong prompts: prompt engineering"
+      }
+     },
+     {
+      "text": {
+       "uz": "AI yordamida matn va kontent yaratish",
+       "en": "Creating text and content with AI"
+      }
+     },
+     {
+      "text": {
+       "uz": "AI yordamida rasm yaratish",
+       "en": "Creating images with AI"
+      }
+     },
+     {
+      "text": {
+       "uz": "AI yordamida video tayyorlash",
+       "en": "Producing video with AI"
+      }
+     },
+     {
+      "text": {
+       "uz": "Ovoz, musiqa va avatar yaratish",
+       "en": "Creating voice, music and avatars"
+      }
+     },
+     {
+      "text": {
+       "uz": "AI orqali ish va biznes jarayonlarini avtomatlashtirish",
+       "en": "Automating work and business processes with AI"
+      }
+     }
+    ],
+    "strong": {
+     "uz": "AI’ni faqat ishlatmang — undan professional foydalanishni o‘rganing!",
+     "en": "Don’t just use AI. Learn to use it professionally."
+    },
+    "button": {
+     "uz": "Batafsil ma’lumot va ro‘yxatdan o‘tish",
+     "en": "Details and registration"
+    },
+    "url": "https://t.me/M_Khsanova"
+   }
+  },
+  {
+   "id": "videos",
+   "type": "videos",
+   "menu": {
+    "uz": "Videolar",
+    "en": "Videos"
+   },
+   "bg": true,
+   "visible": true,
+   "in_menu": true,
+   "data": {
+    "title": {
+     "uz": "Videolar",
+     "en": "Videos"
+    },
+    "intro": {
+     "uz": "Sun’iy intellekt yordamida tayyorlangan videolar (o‘zbek tilida).",
+     "en": "AI-generated videos (in Uzbek)."
+    },
+    "items": [
+     {
+      "video": "media/video1.mp4",
+      "poster": "media/poster1.jpg",
+      "caption": {
+       "uz": "Markaz tashabbuslari",
+       "en": "Our initiatives"
+      }
+     },
+     {
+      "video": "media/video2.mp4",
+      "poster": "media/poster2.jpg",
+      "caption": {
+       "uz": "Sun’iy intellekt qanday vazifalarni bajaradi?",
+       "en": "What tasks can AI perform?"
+      }
+     },
+     {
+      "video": "media/video3.mp4",
+      "poster": "media/poster3.jpg",
+      "caption": {
+       "uz": "Sun’iy intellekt imkoniyatlari",
+       "en": "What AI makes possible"
+      }
+     }
+    ],
+    "button": {
+     "uz": "Telegram kanalimizga obuna bo‘ling",
+     "en": "Subscribe to our Telegram channel"
+    },
+    "url": "https://t.me/NavoiyTashabbuskorYoshlarMarNNT"
+   }
+  },
+  {
+   "id": "leader",
+   "type": "leader",
+   "menu": {
+    "uz": "Rahbar",
+    "en": "Leadership"
+   },
+   "bg": false,
+   "visible": true,
+   "in_menu": true,
+   "data": {
+    "title": {
+     "uz": "Rahbar",
+     "en": "Leadership"
+    },
+    "photo": "media/rahbar3.jpg",
+    "name": {
+     "uz": "Hasanova Mu‘tabar Sultonovna",
+     "en": "Hasanova Mutabar Sultonovna"
+    },
+    "role": {
+     "uz": "Rais",
+     "en": "Chair"
+    },
+    "bio": {
+     "uz": "1980-yilda Navoiy viloyatining Karmana tumanida tug‘ilgan. Ma’lumoti oliy. Rus tilini biladi.",
+     "en": "Born in 1980 in Karmana District, Navoi Region. Holds a higher education degree. Speaks Russian."
+    },
+    "edu_title": {
+     "uz": "Ta’lim",
+     "en": "Education"
+    },
+    "education": [
+     {
+      "period": {
+       "uz": "2015",
+       "en": "2015"
+      },
+      "text": {
+       "uz": "Navoiy davlat konchilik instituti, kunduzgi ta’lim. Mutaxassisligi: kon ishi muhandisi",
+       "en": "Navoi State Mining Institute, full-time. Specialty: mining engineer"
+      }
+     },
+     {
+      "period": {
+       "uz": "2024",
+       "en": "2024"
+      },
+      "text": {
+       "uz": "O‘zbekiston Respublikasi Vazirlar Mahkamasi huzuridagi Biznes va tadbirkorlik oliy maktabi, magistratura tinglovchisi (sirtqi)",
+       "en": "Graduate School of Business and Entrepreneurship under the Cabinet of Ministers, master’s student (part-time)"
+      }
+     }
+    ],
+    "job_title": {
+     "uz": "Mehnat faoliyati",
+     "en": "Experience"
+    },
+    "jobs": [
+     {
+      "period": {
+       "uz": "2026-yil 13-oktabrdan",
+       "en": "Since 13 October 2026"
+      },
+      "text": {
+       "uz": "Navoiy viloyati “Tashabbuskor yoshlar markazi” jamoat birlashmasi raisi",
+       "en": "Chair, “Initiative youth center” public association of Navoi Region"
+      }
+     },
+     {
+      "period": {
+       "uz": "2022 – h.v.",
+       "en": "2022 – present"
+      },
+      "text": {
+       "uz": "Karmana tumani Kambag‘allikni qisqartirish va bandlik bo‘limi boshlig‘i o‘rinbosari",
+       "en": "Deputy Head, Karmana District Department of Poverty Reduction and Employment"
+      }
+     },
+     {
+      "period": {
+       "uz": "2019–2022",
+       "en": "2019–2022"
+      },
+      "text": {
+       "uz": "Zo‘rlik ishlatishdan jabr ko‘rgan shaxslarni reabilitatsiya qilish va moslashtirish respublika markazining Navoiy viloyati hududiy bo‘linmasi direktori",
+       "en": "Director, Navoi regional branch of the Republican Centre for Rehabilitation and Adaptation of Victims of Violence"
+      }
+     },
+     {
+      "period": {
+       "uz": "2016–2020",
+       "en": "2016–2020"
+      },
+      "text": {
+       "uz": "Navoiy konchilik kolleji amaliyot o‘qituvchisi",
+       "en": "Practical training instructor, Navoi Mining College"
+      }
+     },
+     {
+      "period": {
+       "uz": "2012–2015",
+       "en": "2012–2015"
+      },
+      "text": {
+       "uz": "Navoiy davlat konchilik instituti talabasi",
+       "en": "Student, Navoi State Mining Institute"
+      }
+     },
+     {
+      "period": {
+       "uz": "2009–2012",
+       "en": "2009–2012"
+      },
+      "text": {
+       "uz": "O‘zbekiston–Rossiya “Navoiy” qo‘shma korxonasi MChJ, kadrlar bo‘limi mutaxassisi",
+       "en": "HR specialist, Uzbek–Russian joint venture “Navoiy” LLC"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "gov",
+   "type": "gov",
+   "menu": {
+    "uz": "Boshqaruv",
+    "en": "Governance"
+   },
+   "bg": true,
+   "visible": true,
+   "in_menu": true,
+   "data": {
+    "title": {
+     "uz": "Boshqaruv tuzilmasi",
+     "en": "Governance"
+    },
+    "items": [
+     {
+      "title": {
+       "uz": "A’zolarning umumiy yig‘ilishi",
+       "en": "General Meeting of Members"
+      },
+      "text": {
+       "uz": "Oliy boshqaruv organi. Uch yilda kamida bir marta chaqiriladi.",
+       "en": "The supreme governing body, convened at least once every three years."
+      }
+     },
+     {
+      "title": {
+       "uz": "Kengash",
+       "en": "Council"
+      },
+      "text": {
+       "uz": "7 kishidan iborat, 3 yilga saylanadi. Yiliga kamida 4 marta yig‘iladi.",
+       "en": "Seven members elected for three years; meets at least four times a year."
+      }
+     },
+     {
+      "title": {
+       "uz": "Rais",
+       "en": "Chair"
+      },
+      "text": {
+       "uz": "Markazning joriy faoliyatiga rahbarlik qiladi, 3 yilga saylanadi.",
+       "en": "Leads day-to-day work; elected for three years."
+      }
+     },
+     {
+      "title": {
+       "uz": "Taftish komissiyasi",
+       "en": "Audit Commission"
+      },
+      "text": {
+       "uz": "Moliya-xo‘jalik faoliyatini nazorat qiladi, 3 yilga saylanadi.",
+       "en": "Oversees financial and economic activity; elected for three years."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "open",
+   "type": "table",
+   "menu": {
+    "uz": "Shaffoflik",
+    "en": "Transparency"
+   },
+   "bg": false,
+   "visible": true,
+   "in_menu": true,
+   "data": {
+    "title": {
+     "uz": "Shaffoflik",
+     "en": "Transparency"
+    },
+    "rows": [
+     {
+      "label": {
+       "uz": "Rasmiy nomi",
+       "en": "Official name"
+      },
+      "value": {
+       "uz": "Navoiy viloyati “Tashabbuskor yoshlar markazi” jamoat birlashmasi",
+       "en": "“Initiative youth center” public association of Navoi Region"
+      },
+      "url": ""
+     },
+     {
+      "label": {
+       "uz": "Tashkiliy-huquqiy shakli",
+       "en": "Legal form"
+      },
+      "value": {
+       "uz": "Jamoat birlashmasi (NNT)",
+       "en": "Public association (NGO)"
+      },
+      "url": ""
+     },
+     {
+      "label": {
+       "uz": "Davlat ro‘yxati",
+       "en": "State registration"
+      },
+      "value": {
+       "uz": "2022-yil 7-mart, 490-son. Navoiy viloyati adliya boshqarmasi",
+       "en": "No. 490, 7 March 2022, Navoi Regional Justice Department"
+      },
+      "url": ""
+     },
+     {
+      "label": {
+       "uz": "STIR / TIN",
+       "en": "STIR / TIN"
+      },
+      "value": {
+       "uz": "207346025",
+       "en": "207346025"
+      },
+      "url": ""
+     },
+     {
+      "label": {
+       "uz": "Faoliyat hududi",
+       "en": "Area of operation"
+      },
+      "value": {
+       "uz": "Navoiy viloyati",
+       "en": "Navoi Region"
+      },
+      "url": ""
+     },
+     {
+      "label": {
+       "uz": "Ustav tasdiqlangan",
+       "en": "Charter adopted"
+      },
+      "value": {
+       "uz": "2022-yil 24-yanvar, umumiy yig‘ilishning 1-sonli qarori",
+       "en": "24 January 2022, General Meeting Decision No. 1"
+      },
+      "url": ""
+     },
+     {
+      "label": {
+       "uz": "Ustavdagi moliyalashtirish manbalari",
+       "en": "Funding sources permitted by the charter"
+      },
+      "value": {
+       "uz": "A’zolik badallari, xayriyalar, grantlar, davlat subsidiyalari va ijtimoiy buyurtmalari, xorijiy va xalqaro mablag‘lar, ustavga muvofiq tadbirkorlik va boshqa qonuniy daromadlar",
+       "en": "Membership fees, donations, grants, state subsidies and social contracts, foreign and international funds, and business or other lawful income permitted by the charter"
+      },
+      "url": ""
+     },
+     {
+      "label": {
+       "uz": "Choraklik xorijiy mablag‘lar hisoboti",
+       "en": "Quarterly report on foreign funds"
+      },
+      "value": {
+       "uz": "To‘ldiriladi",
+       "en": "To be added"
+      },
+      "url": ""
+     },
+     {
+      "label": {
+       "uz": "Mablag‘ va mol-mulkdan foydalanish",
+       "en": "Use of funds and property"
+      },
+      "value": {
+       "uz": "To‘ldiriladi",
+       "en": "To be added"
+      },
+      "url": ""
+     },
+     {
+      "label": {
+       "uz": "Yillik faoliyat hisobotlari",
+       "en": "Annual activity reports"
+      },
+      "value": {
+       "uz": "To‘ldiriladi",
+       "en": "To be added"
+      },
+      "url": ""
+     },
+     {
+      "label": {
+       "uz": "Tadbir hamkori",
+       "en": "Event partner"
+      },
+      "value": {
+       "uz": "O‘zNNTMA Navoiy viloyati hududiy bo‘linmasi (2026-yil oktabr tadbiri)",
+       "en": "NANNOUz Navoi regional branch (October 2026 event)"
+      },
+      "url": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "contact",
+   "type": "table",
+   "menu": {
+    "uz": "Aloqa",
+    "en": "Contact"
+   },
+   "bg": true,
+   "visible": true,
+   "in_menu": true,
+   "data": {
+    "title": {
+     "uz": "Aloqa",
+     "en": "Contact us"
+    },
+    "rows": [
+     {
+      "label": {
+       "uz": "Email",
+       "en": "Email"
+      },
+      "value": {
+       "uz": "xasanovamutabar7@gmail.com",
+       "en": "xasanovamutabar7@gmail.com"
+      },
+      "url": "mailto:xasanovamutabar7@gmail.com"
+     },
+     {
+      "label": {
+       "uz": "Telegram",
+       "en": "Telegram"
+      },
+      "value": {
+       "uz": "t.me/M_Khsanova",
+       "en": "t.me/M_Khsanova"
+      },
+      "url": "https://t.me/M_Khsanova"
+     },
+     {
+      "label": {
+       "uz": "Telegram kanal",
+       "en": "Telegram channel"
+      },
+      "value": {
+       "uz": "t.me/NavoiyTashabbuskorYoshlarMarNNT",
+       "en": "t.me/NavoiyTashabbuskorYoshlarMarNNT"
+      },
+      "url": "https://t.me/NavoiyTashabbuskorYoshlarMarNNT"
+     },
+     {
+      "label": {
+       "uz": "Manzil",
+       "en": "Address"
+      },
+      "value": {
+       "uz": "210100, Navoiy viloyati, Navoiy shahri, Sadriddin Ayniy ko‘chasi, 34-uy",
+       "en": "34 Sadriddin Ayni Street, Navoi city, Navoi Region 210100, Uzbekistan"
+      },
+      "url": ""
+     }
+    ]
+   }
+  }
+ ]
+}

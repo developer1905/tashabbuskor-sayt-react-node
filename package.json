@@ -1,0 +1,14 @@
+{
+  "name": "tashabbuskor-sayt",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tashabbuskor yoshlar markazi sayti: React va Node.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning dist/server.mjs",
+    "build": "node tools/build.mjs"
+  },
+  "dependencies": { "sharp": "0.35.4" },
+  "devDependencies": { "esbuild": "0.28.2", "react": "19.2.8", "react-dom": "19.2.8" }
+}

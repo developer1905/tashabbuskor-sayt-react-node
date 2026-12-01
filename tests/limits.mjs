@@ -1,0 +1,5 @@
+const { sanitizeHtml, htmlToText, safeUrl, safePath, youtubeId, slugify, cleanText } = await import(process.argv[2]);
+const cases = { longname: '<a ' + 'a'.repeat(200000), spaces: '<a' + ' '.repeat(200000) + '"', quotes: '<a "'.repeat(50000), lt: '<'.repeat(200000), rawclose: '<script>' + '</script '.repeat(20000), comments: '<!--'.repeat(50000), amp: '&'.repeat(200000), nest: '<b>'.repeat(60000), pnest: '<div>'.repeat(40000), eq: '<a ' + 'x= '.repeat(60000), slash: '</a'.repeat(60000) };
+let worst = 0;
+for (const [k, v] of Object.entries(cases)) { const t = performance.now(); const clean = sanitizeHtml(v); const t1 = performance.now(); htmlToText(clean); const ms = performance.now() - t; process.stdout.write(`[tozalash ${(t1 - t).toFixed(0)}] `); worst = Math.max(worst, ms); console.log(k, ms.toFixed(0), 'ms'); }
+for (const f of [safeUrl, safePath, youtubeId, slugify]) { const t = performance.now(); for (const v of ['mailto:' + '@'.repeat(590), 'media/' + 'a.'.repeat(140) + '!', 'https://youtube.com/watch?' + '&'.repeat(100000), '-'.repeat(600) + 'a']) f(v); console.log(f.name, (performance.now() - t).toFixed(0), 'ms'); }

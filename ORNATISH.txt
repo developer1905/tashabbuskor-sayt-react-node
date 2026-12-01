@@ -1,0 +1,74 @@
+SAYTNI O'RNATISH QO'LLANMASI (React + Node.js versiyasi)
+
+1. HOSTINGDA NIMA BO'LISHI KERAK
+- Node.js 22.13 yoki undan yangisi (sayt shu muhitda Node 22.23.5 bilan sinalgan).
+- Node.js ilovasini doimiy ishlatib turish imkoniyati (hosting panelida "Node.js ilovalari" bo'limi yoki VPS).
+- "npm install" buyrug'ini bajarish imkoniyati (faqat bitta kutubxona: sharp, rasmlar uchun).
+- SSL sertifikat (HTTPS).
+- Fayllar o'chib ketmaydigan doimiy disk.
+PHP va MySQL kerak emas. Ma'lumotlar bazasi (SQLite) Node.js ichida.
+
+2. PAPKALAR
+  app.js         boshlang'ich fayl
+  dist/          tayyor yig'ilgan server
+  public/        dizayn fayllari va saytning boshlang'ich rasm, videolari
+  seed/          boshlang'ich matnlar
+  src/           dastur manba kodi (React va Node.js), o'zgartirish uchun
+  data/          birinchi ishga tushganda o'zi yaratiladi: baza va yuklangan fayllar
+Loyihani hostingning ochiq veb-papkasiga (public_html) QO'YMANG. Alohida papkaga joylang.
+
+3. O'RNATISH
+  a) Arxivni serverdagi alohida papkaga oching.
+  b) Shu papkada:  npm install --omit=dev
+  c) Hosting panelida Node.js ilovasi yarating: papka sifatida shu papkani, boshlang'ich fayl sifatida app.js ni ko'rsating.
+     O'z serveringizda:  npm start
+  d) Domen va SSL sertifikatni ulang.
+
+4. SOZLAMALAR (muhit o'zgaruvchilari)
+  PORT           port raqami (ko'p panellar o'zi beradi; berilmasa 3000)
+  HOST           odatda 127.0.0.1; hosting talab qilsa 0.0.0.0
+  SITE_URL       saytning to'liq manzili, masalan https://example.uz
+  TRUST_PROXY=1  sayt proksi (nginx yoki hosting paneli) ortida ishlasa yoqiladi.
+                 Yoqilmasa, hamma tashrifchi bitta IP manzildan kelgandek ko'rinadi va
+                 parol urinishlari cheklovi hammaga birdan ta'sir qiladi.
+                 Ilovaga proksisiz to'g'ridan-to'g'ri ulanish mumkin bo'lsa, YOQMANG.
+                 Proksi X-Forwarded-For sarlavhasini yuborishi kerak.
+  SITE_DATA_DIR  data papkasini boshqa joyda saqlash uchun (ixtiyoriy)
+
+5. BIRINCHI KIRISH
+  a) https://SIZNING-DOMEN/admin manzilini oching.
+  b) data/setup_code.txt faylidagi kodni oling, login va kamida 12 belgili parol yarating.
+  c) "Mening hisobim" bo'limida ikki bosqichli himoyani yoqing, zaxira kodlarni yozib oling.
+  Buni sayt internetga chiqishi bilan darhol bajaring.
+
+6. JOYLAGANDAN KEYIN TEKSHIRING
+  - Sayt https:// bilan ochiladi, http:// avtomatik https:// ga o'tadi (hosting panelida yoqiladi).
+  - Bu manzillar fayl bermasligi kerak ("Sahifa topilmadi" chiqadi):
+    /data/site.sqlite   /dist/server.mjs   /package.json   /data/setup_code.txt
+  - Admin "Bosh panel"idagi "Xavfsizlik holati" bandlari "Joyida" bo'lsin.
+  - Bitta rasm yuklab ko'ring (sharp to'g'ri o'rnatilganini tekshiradi).
+  - Video oldinga surilishini tekshiring.
+  - "Harakatlar jurnali"da IP manzilingiz 127.0.0.1 emas, haqiqiy ko'rinsin.
+
+7. SAYTNI YANGILASH
+  data/ papkasiga TEGMANG. Faqat app.js, dist, public, seed, src, package.json almashtiriladi.
+  public/media dagi o'zingiz qo'shgan narsa yo'q: yuklangan hamma fayl data/uploads ichida.
+  So'ng ilovani qayta ishga tushiring.
+
+8. ZAXIRA
+  Admin panel: "Zaxira nusxa". Haftada kamida bir marta yuklab oling.
+  Foydalanuvchilar va parollar nusxaga kirmaydi.
+  PHP versiyasidan olingan zaxiradagi backup.json ham shu formatda (matnlar va materiallar).
+  PHP versiyasidagi parollar ko'chmaydi: bu versiyada yangi administrator yaratiladi.
+
+9. DASTUR KODINI O'ZGARTIRISH (dasturchi uchun)
+  npm install
+  npm run build
+
+10. XAVFSIZLIK
+  Hech qanday saytni "umuman buzib bo'lmaydi" deb kafolatlab bo'lmaydi.
+  Node.js va sharp'ni yangilab turing, uzun parol va ikki bosqichli himoyadan foydalaning.
+
+11. PAROL ESDAN CHIQSA
+  Kirish sahifasidagi parolni tiklash bo'limini oching.
+  Tiklash kodi serverdagi data/reset_code.txt faylida bo'ladi.

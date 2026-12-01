@@ -45,7 +45,7 @@ export function adminPage(ctx, title, body, user = null, active = '', status = 2
         <link rel="preconnect" href="https://fonts.googleapis.com" /><link href={FONT} rel="stylesheet" /><link rel="stylesheet" href={asset('assets/admin.css')} /><link rel="icon" href={logo} />
       </head>
       {!user ? (
-        <body className="auth"><main className="authbox"><img src={logo} alt="Logo" width="90" /><h1>{title}</h1>{msgs}{body}</main></body>
+        <body className="auth"><main className="authbox"><img src={logo} alt="Logo" width="90" /><h1>{title}</h1>{msgs}{body}<p><a className="b ghost" href="/">← Bosh sahifaga qaytish</a></p></main></body>
       ) : (
         <body data-csrf={ctx.session.csrf}>
           <div className="shell">

@@ -170,18 +170,22 @@ function News({ p }) {
     </div>
     {p.cards.length ? <PostCards cards={p.cards} /> : <p className="todo"><T v={none} /></p>}
     {p.pages.length > 0 && <div className="pager">{p.pages.map((x) => <a key={x.n} href={x.href} className={x.on ? 'on' : undefined}>{x.n}</a>)}</div>}
+    <p><a className="btn ghost" href="/"><T v={{ uz: '← Bosh sahifaga qaytish', en: '← Back to home' }} /></a></p>
   </div></section>;
 }
 const VIEWS = {
   home: Home,
-  section: ({ p }) => <Section s={p.section}>{p.cards.length > 0 && <div className="more-posts"><PostCards cards={p.cards} /></div>}</Section>,
+  section: ({ p }) => <Section s={p.section}>{p.cards.length > 0 && <div className="more-posts"><PostCards cards={p.cards} /></div>}<p><a className="btn ghost" href="/"><T v={{ uz: '← Bosh sahifaga qaytish', en: '← Back to home' }} /></a></p></Section>,
   news: News,
   entry: ({ p }) => <section><div className="w">
     {p.preview && <p className="todo">Oldindan ko‘rish rejimi. Bu sahifani faqat tizimga kirganlar ko‘radi.</p>}
     <Entry e={p.entry} />
-    {p.back && <p><a className="btn ghost" href="/news"><T v={{ uz: 'Barcha yangiliklar', en: 'All news' }} /></a></p>}
+    <p>
+      {p.back && <a className="btn o" href="/news"><T v={{ uz: 'Barcha yangiliklar', en: 'All news' }} /></a>}
+      <a className="btn ghost" href="/"><T v={{ uz: '← Bosh sahifaga qaytish', en: '← Back to home' }} /></a>
+    </p>
   </div></section>,
-  missing: () => <section><div className="w"><h2><T v={{ uz: 'Sahifa topilmadi', en: 'Page not found' }} /></h2><p><a className="btn" href="/"><T v={{ uz: 'Bosh sahifaga qaytish', en: 'Back to home' }} /></a></p></div></section>,
+  missing: () => <section><div className="w"><h2><T v={{ uz: 'Sahifa topilmadi', en: 'Page not found' }} /></h2><p><a className="btn" href="/"><T v={{ uz: '← Bosh sahifaga qaytish', en: '← Back to home' }} /></a></p></div></section>,
 };
 
 export function SiteApp({ data }) {
@@ -206,7 +210,10 @@ export function SiteApp({ data }) {
   return <Page.Provider value={{ en, home, zoom: (img) => setZoomed({ src: img.src, alt: img.alt }) }}>
     <header>
       <div className="w top"><a className="home" href="/" aria-label="Bosh sahifa"><img src={src(site.logo)} alt="Logo" /></a><div className="brand"><a href="/"><T v={site.name} /></a></div><button id="lg" type="button" onClick={toggle}>{en ? 'UZ' : 'EN'}</button></div>
-      <nav className="w" ref={navRef}>{nav.map((n) => <a key={n.href} href={n.href} aria-current={n.current ? 'page' : undefined}><T v={n.label} /></a>)}</nav>
+      <nav className="w" ref={navRef}>
+        <a href="/" aria-current={home ? 'page' : undefined}><T v={{ uz: 'Bosh sahifa', en: 'Home' }} /></a>
+        {nav.map((n) => <a key={n.href} href={n.href} aria-current={n.current ? 'page' : undefined}><T v={n.label} /></a>)}
+      </nav>
     </header>
     <main><View p={page} /></main>
     <footer><div className="w"><T v={site.footer} /></div></footer>

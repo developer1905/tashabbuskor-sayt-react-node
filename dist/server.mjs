@@ -12597,21 +12597,28 @@ function News({ p }) {
       ] })
     ] }),
     p.cards.length ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PostCards, { cards: p.cards }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "todo", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: none }) }),
-    p.pages.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "pager", children: p.pages.map((x) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { href: x.href, className: x.on ? "on" : void 0, children: x.n }, x.n)) })
+    p.pages.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "pager", children: p.pages.map((x) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { href: x.href, className: x.on ? "on" : void 0, children: x.n }, x.n)) }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "btn ghost", href: "/", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "← Bosh sahifaga qaytish", en: "← Back to home" } }) }) })
   ] }) });
 }
 var VIEWS = {
   home: Home,
-  section: ({ p }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Section, { s: p.section, children: p.cards.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "more-posts", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PostCards, { cards: p.cards }) }) }),
+  section: ({ p }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Section, { s: p.section, children: [
+    p.cards.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "more-posts", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PostCards, { cards: p.cards }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "btn ghost", href: "/", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "← Bosh sahifaga qaytish", en: "← Back to home" } }) }) })
+  ] }),
   news: News,
   entry: ({ p }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "w", children: [
     p.preview && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "todo", children: "Oldindan ko‘rish rejimi. Bu sahifani faqat tizimga kirganlar ko‘radi." }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Entry, { e: p.entry }),
-    p.back && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "btn ghost", href: "/news", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Barcha yangiliklar", en: "All news" } }) }) })
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
+      p.back && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "btn o", href: "/news", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Barcha yangiliklar", en: "All news" } }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "btn ghost", href: "/", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "← Bosh sahifaga qaytish", en: "← Back to home" } }) })
+    ] })
   ] }) }),
   missing: () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "w", children: [
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Sahifa topilmadi", en: "Page not found" } }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "btn", href: "/", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Bosh sahifaga qaytish", en: "Back to home" } }) }) })
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "btn", href: "/", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "← Bosh sahifaga qaytish", en: "← Back to home" } }) }) })
   ] }) })
 };
 function SiteApp({ data }) {
@@ -12650,7 +12657,10 @@ function SiteApp({ data }) {
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "brand", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { href: "/", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: site2.name }) }) }),
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { id: "lg", type: "button", onClick: toggle, children: en ? "UZ" : "EN" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", { className: "w", ref: navRef, children: nav.map((n) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { href: n.href, "aria-current": n.current ? "page" : void 0, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: n.label }) }, n.href)) })
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", { className: "w", ref: navRef, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { href: "/", "aria-current": home ? "page" : void 0, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Bosh sahifa", en: "Home" } }) }),
+        nav.map((n) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { href: n.href, "aria-current": n.current ? "page" : void 0, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: n.label }) }, n.href))
+      ] })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(View, { p: page }) }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("footer", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: site2.footer }) }) }),
@@ -12855,7 +12865,8 @@ function adminPage(ctx, title, body, user = null, active = "", status = 200) {
       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("img", { src: logo, alt: "Logo", width: "90" }),
       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h1", { children: title }),
       msgs,
-      body
+      body,
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("a", { className: "b ghost", href: "/", children: "← Bosh sahifaga qaytish" }) })
     ] }) }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("body", { "data-csrf": ctx.session.csrf, children: [
       /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "shell", children: [
         /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("aside", { children: [

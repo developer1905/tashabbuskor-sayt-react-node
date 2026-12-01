@@ -12619,6 +12619,22 @@ function FlashList({ msgs }) {
   if (!msgs?.length) return null;
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "flash-list", children: msgs.map(([t, m], i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: `flash ${t}`, role: "status", children: m }, i)) });
 }
+function PasswordField({ label, name, autoComplete }) {
+  const [show, setShow] = (0, import_react.useState)(false);
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: label }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "pw-wrap", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { type: show ? "text" : "password", name, required: true, autoComplete }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "pw-eye", onClick: () => setShow(!show), "aria-label": show ? "Parolni yashirish" : "Parolni ko‘rsatish", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", children: show ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M17.94 17.94A10.94 10.94 0 0 1 12 20C5 20 1 12 1 12a21.8 21.8 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a21.8 21.8 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", { x1: "1", y1: "1", x2: "23", y2: "23" })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "12", cy: "12", r: "3" })
+      ] }) }) })
+    ] })
+  ] });
+}
 function LoginView({ p }) {
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w auth-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "auth-card", children: [
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Tizimga kirish", en: "Sign in" } }) }),
@@ -12629,10 +12645,7 @@ function LoginView({ p }) {
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Login", en: "Username" } }),
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { type: "text", name: "username", required: true, autoComplete: "username", defaultValue: p.username })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Parol", en: "Password" } }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { type: "password", name: "password", required: true, autoComplete: "current-password" })
-      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PasswordField, { label: { uz: "Parol", en: "Password" }, name: "password", autoComplete: "current-password" }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { className: "btn", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Kirish", en: "Sign in" } }) })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { className: "auth-alt", children: [
@@ -12654,14 +12667,8 @@ function RegisterView({ p }) {
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Login (4–40 ta lotin harfi yoki raqam)", en: "Username" } }),
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { type: "text", name: "username", required: true, autoComplete: "username", defaultValue: p.username })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Parol (kamida 8 ta belgi)", en: "Password (min 8 chars)" } }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { type: "password", name: "password", required: true, autoComplete: "new-password" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Parolni takrorlang", en: "Confirm password" } }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { type: "password", name: "password2", required: true, autoComplete: "new-password" })
-      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PasswordField, { label: { uz: "Parol (kamida 8 ta belgi)", en: "Password (min 8 chars)" }, name: "password", autoComplete: "new-password" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PasswordField, { label: { uz: "Parolni takrorlang", en: "Confirm password" }, name: "password2", autoComplete: "new-password" }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { className: "btn", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Ro‘yxatdan o‘tish", en: "Create account" } }) })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { className: "auth-alt", children: [

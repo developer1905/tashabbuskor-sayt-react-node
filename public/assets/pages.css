@@ -36,6 +36,11 @@ dialog.zoom{width:auto;max-width:96vw;padding:6px;background:#fff}dialog.zoom im
 .pub-form label{display:grid;gap:6px;font-weight:700;font-size:14px;color:var(--navy)}
 .pub-form input,.pub-form textarea{font:inherit;font-weight:400;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 .pub-form button{justify-self:start;border:0;cursor:pointer}
+.pw-wrap{position:relative;display:flex;align-items:center}
+.pw-wrap input{width:100%;padding-right:44px}
+.pw-eye{position:absolute;right:6px;background:transparent;border:0;padding:6px;display:grid;place-items:center;color:#53627f;border-radius:8px}
+.pw-eye:hover{color:var(--navy);background:var(--mist)}
+.pw-eye svg{width:20px;height:20px}
 .auth-alt{font-size:15px;color:#53627f}
 .auth-alt a{font-weight:700;color:var(--navy)}
 .flash-list{display:grid;gap:10px;margin:14px 0}

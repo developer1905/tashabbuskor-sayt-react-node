@@ -180,7 +180,6 @@ function FlashList({ msgs }) {
 function LoginView({ p }) {
   return <section><div className="w auth-wrap"><div className="auth-card">
     <h2><T v={{ uz: 'Tizimga kirish', en: 'Sign in' }} /></h2>
-    <p className="intro"><T v={{ uz: 'Ariza qoldirish uchun hisobingizga kiring. Administratorlar ham shu yerdan kirishi mumkin.', en: 'Sign in to submit an application.' }} /></p>
     <FlashList msgs={p.msgs} />
     <form method="post" action="/login" className="pub-form">
       <input type="hidden" name="_csrf" value={p.csrf} />

@@ -12622,7 +12622,6 @@ function FlashList({ msgs }) {
 function LoginView({ p }) {
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w auth-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "auth-card", children: [
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Tizimga kirish", en: "Sign in" } }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "intro", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Ariza qoldirish uchun hisobingizga kiring. Administratorlar ham shu yerdan kirishi mumkin.", en: "Sign in to submit an application." } }) }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FlashList, { msgs: p.msgs }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", { method: "post", action: "/login", className: "pub-form", children: [
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { type: "hidden", name: "_csrf", value: p.csrf }),

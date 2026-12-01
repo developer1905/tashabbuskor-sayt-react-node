@@ -9,9 +9,10 @@ export const SEED_DIR = path.join(ROOT, 'seed');
 /** Barcha o'zgaruvchan ma'lumot (baza, yuklangan fayllar) shu bitta papkada. */
 export const DATA_DIR = path.resolve(process.env.SITE_DATA_DIR || path.join(ROOT, 'data'));
 export const PORT = process.env.PORT || '3000';
-export const HOST = process.env.HOST || '127.0.0.1';
+const onPaaS = Boolean(process.env.RENDER || process.env.RAILWAY_ENVIRONMENT || process.env.FLY_APP_NAME);
+export const HOST = process.env.HOST || (onPaaS ? '0.0.0.0' : '127.0.0.1');
 /** Faqat server proksi (nginx, hosting paneli) orqasida turganda yoqiladi. */
-export const TRUST_PROXY = process.env.TRUST_PROXY === '1';
+export const TRUST_PROXY = process.env.TRUST_PROXY === '1' || (onPaaS && process.env.TRUST_PROXY !== '0');
 export const SITE_URL = (process.env.SITE_URL || '').replace(/\/+$/, '');
 
 fs.mkdirSync(path.join(DATA_DIR, 'tmp'), { recursive: true, mode: 0o700 });

@@ -11528,9 +11528,8 @@ var PUBLIC_DIR = path.join(ROOT, "public");
 var SEED_DIR = path.join(ROOT, "seed");
 var DATA_DIR = path.resolve(process.env.SITE_DATA_DIR || path.join(ROOT, "data"));
 var PORT = process.env.PORT || "3000";
-var onPaaS = Boolean(process.env.RENDER || process.env.RAILWAY_ENVIRONMENT || process.env.FLY_APP_NAME);
-var HOST = process.env.HOST || (onPaaS ? "0.0.0.0" : "127.0.0.1");
-var TRUST_PROXY = process.env.TRUST_PROXY === "1" || onPaaS && process.env.TRUST_PROXY !== "0";
+var HOST = process.env.HOST || "127.0.0.1";
+var TRUST_PROXY = process.env.TRUST_PROXY === "1";
 var SITE_URL = (process.env.SITE_URL || "").replace(/\/+$/, "");
 fs.mkdirSync(path.join(DATA_DIR, "tmp"), { recursive: true, mode: 448 });
 fs.mkdirSync(path.join(DATA_DIR, "uploads"), { recursive: true, mode: 493 });
@@ -13100,15 +13099,11 @@ function AuthForm({ ctx, to, button, children }) {
 }
 var authPage = (ctx, title, body) => adminPage(ctx, title, body, null, "", ctx.status ?? 200);
 async function setup(ctx) {
-  const code = secretFile("setup_code.txt");
   if (ctx.post) {
     const name = ctx.field("username").trim(), pw = ctx.field("password"), key = ipKey(ctx, "setup");
     let problem;
     if (tooMany(key, 8)) limited(ctx);
-    else if (!safeEqual(code, ctx.field("code").trim())) {
-      addAttempt(key);
-      flash(ctx, "O‘rnatish kodi noto‘g‘ri.", "err");
-    } else if (!validUsername(name)) flash(ctx, "Login 4–40 ta lotin harfi, raqam yoki _ . - belgilaridan iborat bo‘lsin.", "err");
+    else if (!validUsername(name)) flash(ctx, "Login 4–40 ta lotin harfi, raqam yoki _ . - belgilaridan iborat bo‘lsin.", "err");
     else if (problem = passwordProblem(pw, name)) flash(ctx, problem, "err");
     else if (pw !== ctx.field("password2")) flash(ctx, "Parollar mos kelmadi.", "err");
     else {
@@ -13119,20 +13114,14 @@ async function setup(ctx) {
         return true;
       });
       if (!created) go("login");
-      removeSecret("setup_code.txt");
       log2(ctx, "Birinchi administrator yaratildi", name);
       flash(ctx, "Administrator yaratildi. Endi tizimga kiring va “Mening hisobim” bo‘limida ikki bosqichli himoyani yoqing.");
       go("login");
     }
   }
   authPage(ctx, "Birinchi sozlash", /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { children: [
-      "O‘rnatish kodi serverdagi ",
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("code", { children: "data/setup_code.txt" }),
-      " faylida turibdi. Uni hosting fayl menejeri orqali oching. Shunday qilib, saytni sizdan boshqa hech kim egallab ololmaydi."
-    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: "Saytning birinchi administrator hisobini yarating. Sayt ishga tushishi bilan bu sahifani darhol to‘ldiring." }),
     /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(AuthForm, { ctx, to: "setup", button: "Administrator yaratish", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Field, { label: "O‘rnatish kodi", name: "code", required: true, autoComplete: "off" }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Field, { label: "Login", name: "username", required: true, autoComplete: "username", defaultValue: ctx.field("username") }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Field, { label: "Parol (kamida 12 ta belgi)", name: "password", type: "password", required: true, autoComplete: "new-password" }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Field, { label: "Parolni takrorlang", name: "password2", type: "password", required: true, autoComplete: "new-password" })

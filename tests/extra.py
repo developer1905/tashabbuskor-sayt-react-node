@@ -5,7 +5,7 @@ B='http://127.0.0.1:8089'; D=os.environ['SITE_DATA_DIR']; PW='Uzun-sinov-paroli-
 def ok(n,c): res.append(bool(c)); print(('OK  ' if c else 'XATO ')+n,flush=True)
 with sync_playwright() as p:
     br=p.chromium.launch(); pg=br.new_page(); pg.set_default_timeout(15000); pg.on('dialog',lambda d: d.accept('https://t.me/M_Khsanova') if d.type=='prompt' else d.accept())
-    pg.goto(B+'/admin/setup'); pg.fill('[name=code]',open(D+'/setup_code.txt').read().strip()); pg.fill('[name=username]','mutabar'); pg.fill('[name=password]',PW); pg.fill('[name=password2]',PW); pg.click('text=Administrator yaratish')
+    pg.goto(B+'/admin/setup'); pg.fill('[name=username]','mutabar'); pg.fill('[name=password]',PW); pg.fill('[name=password2]',PW); pg.click('text=Administrator yaratish')
     def login(pw):
         pg.goto(B+'/admin/login'); pg.fill('[name=username]','mutabar'); pg.fill('[name=password]',pw); pg.click('button:has-text("Kirish")')
     login(PW)

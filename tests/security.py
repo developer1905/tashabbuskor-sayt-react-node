@@ -25,9 +25,8 @@ class S:
         try: return c,json.loads(body)
         except Exception: return c,{'raw':body}
 a=S(); a.req('/admin/setup')
-code=open(D+'/setup_code.txt').read().strip()
-a.post('/admin/setup',{'code':code,'username':'mutabar','password':'qisqa','password2':'qisqa'}); ok('qisqa parol qabul qilinmaydi','setup' in a.req('/admin/login')[1].get('Location',''))
-a.post('/admin/setup',{'code':code,'username':'mutabar','password':PW,'password2':PW})
+a.post('/admin/setup',{'username':'mutabar','password':'qisqa','password2':'qisqa'}); ok('qisqa parol qabul qilinmaydi','setup' in a.req('/admin/login')[1].get('Location',''))
+a.post('/admin/setup',{'username':'mutabar','password':PW,'password2':PW})
 anon=S()
 ok('o‘rnatilgandan keyin setup yopiq',anon.req('/admin/setup')[0]==303)
 paths=['','posts','posts/edit','pages','media','media/list','site','site/edit?part=hero','site/history','users','account','backup','log','preview?id=1','help']
@@ -108,7 +107,7 @@ found=[x for x in ['QORALAMA-SIRI','KELAJAK-SIRI','YASHIRIN-SIRI'] if x in allpa
 data=json.loads(re.search(r'<script type="application/json" id="page-data">(.*?)</script>',anon.req('/')[2],re.S).group(1))
 ok('brauzerga faqat sahifaga kerakli ma’lumot yuboriladi',sorted(data)==['nav','page','site'] and sorted(data['site'])==['footer','logo','name'],list(data))
 dbtext=open(D+'/site.sqlite','rb').read(); ok('parol bazada ochiq saqlanmaydi, scrypt xeshi turadi',PW.encode() not in dbtext and b'scrypt$32768$8$3$' in dbtext)
-ok('baza fayli faqat egasi uchun ochiq', os.name=='nt' or oct(os.stat(D+'/site.sqlite').st_mode)[-3:]=='600')
+ok('baza fayli faqat egasi uchun ochiq',oct(os.stat(D+'/site.sqlite').st_mode)[-3:]=='600')
 # sessiyalar
 a2=S(); a2.post('/admin/login',{'username':'mutabar','password':PW}); ok('ikkinchi qurilmadan kirish',a2.req('/admin/account')[0]==200)
 NEW='Yangi-juda-uzun-parol-99'; a.post('/admin/account',{'act':'password','current':PW,'password':NEW,'password2':NEW})
@@ -120,5 +119,5 @@ z=S(); c,h,_=z.req('/admin/login',headers={'Cookie':'sid=hujumchi123'}); ok('huj
 br=S(); codes=[br.post('/admin/login',{'username':'mutabar','password':'xato-parol-%d'%i})[0] for i in range(12)]; ok('parolni ketma-ket taxmin qilish bloklanadi',429 in codes and codes.index(429)<=8,codes)
 ok('blok paytida to‘g‘ri parol ham o‘tmaydi',br.post('/admin/login',{'username':'mutabar','password':NEW})[0]==429)
 rs=S(); codes=[rs.post('/admin/reset',{'code':'x'*24,'username':'mutabar','password':PW})[0] for i in range(9)]; ok('tiklash kodini taxmin qilish bloklanadi',429 in codes,codes)
-r=subprocess.run([sys.executable,'tests/sanitize_test.py'],capture_output=True,text=True); print(r.stdout.strip()); ok('HTML tozalagich sinovi',r.returncode==0)
+r=subprocess.run(['python3','tests/sanitize_test.py'],capture_output=True,text=True); print(r.stdout.strip()); ok('HTML tozalagich sinovi',r.returncode==0)
 print(sum(res),'/',len(res)); sys.exit(0 if all(res) else 1)

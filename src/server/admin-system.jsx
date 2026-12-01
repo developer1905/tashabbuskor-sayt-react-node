@@ -27,12 +27,10 @@ function AuthForm({ ctx, to, button, children }) {
 const authPage = (ctx, title, body) => adminPage(ctx, title, body, null, '', ctx.status ?? 200);
 
 export async function setup(ctx) {
-  const code = auth.secretFile('setup_code.txt');
   if (ctx.post) {
     const name = ctx.field('username').trim(), pw = ctx.field('password'), key = ipKey(ctx, 'setup');
     let problem;
     if (auth.tooMany(key, 8)) limited(ctx);
-    else if (!auth.safeEqual(code, ctx.field('code').trim())) { auth.addAttempt(key); flash(ctx, 'O‘rnatish kodi noto‘g‘ri.', 'err'); }
     else if (!validUsername(name)) flash(ctx, 'Login 4–40 ta lotin harfi, raqam yoki _ . - belgilaridan iborat bo‘lsin.', 'err');
     else if ((problem = auth.passwordProblem(pw, name))) flash(ctx, problem, 'err');
     else if (pw !== ctx.field('password2')) flash(ctx, 'Parollar mos kelmadi.', 'err');
@@ -44,16 +42,14 @@ export async function setup(ctx) {
         return true;
       });
       if (!created) go('login');
-      auth.removeSecret('setup_code.txt');
       log(ctx, 'Birinchi administrator yaratildi', name);
       flash(ctx, 'Administrator yaratildi. Endi tizimga kiring va “Mening hisobim” bo‘limida ikki bosqichli himoyani yoqing.');
       go('login');
     }
   }
   authPage(ctx, 'Birinchi sozlash', <>
-    <p>O‘rnatish kodi serverdagi <code>data/setup_code.txt</code> faylida turibdi. Uni hosting fayl menejeri orqali oching. Shunday qilib, saytni sizdan boshqa hech kim egallab ololmaydi.</p>
+    <p>Saytning birinchi administrator hisobini yarating. Sayt ishga tushishi bilan bu sahifani darhol to‘ldiring.</p>
     <AuthForm ctx={ctx} to="setup" button="Administrator yaratish">
-      <Field label="O‘rnatish kodi" name="code" required autoComplete="off" />
       <Field label="Login" name="username" required autoComplete="username" defaultValue={ctx.field('username')} />
       <Field label="Parol (kamida 12 ta belgi)" name="password" type="password" required autoComplete="new-password" />
       <Field label="Parolni takrorlang" name="password2" type="password" required autoComplete="new-password" />

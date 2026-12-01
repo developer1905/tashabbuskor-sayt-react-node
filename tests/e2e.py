@@ -12,10 +12,9 @@ with sync_playwright() as p:
     pg.on('console',lambda m: errs.append(m.text+' @ '+pg.url) if m.type=='error' and 'fonts.g' not in m.text and 'ERR_' not in m.text else None)
     pg.on('dialog',lambda d: d.accept())
     pg.goto(B+'/admin'); ok('birinchi sozlash sahifasi','/admin/setup' in pg.url); pg.screenshot(path=S+'/setup.png')
-    def setup(code):
-        pg.fill('[name=code]',code); pg.fill('[name=username]','mutabar'); pg.fill('[name=password]',PW); pg.fill('[name=password2]',PW); pg.click('text=Administrator yaratish')
-    setup('xato-kod'); ok('noto‘g‘ri o‘rnatish kodi rad etildi',pg.is_visible('text=O‘rnatish kodi noto‘g‘ri'))
-    setup(open(D+'/setup_code.txt').read().strip()); ok('administrator yaratildi','/admin/login' in pg.url)
+    pg.fill('[name=username]','mutabar'); pg.fill('[name=password]',PW); pg.fill('[name=password2]',PW)
+    with pg.expect_navigation(): pg.click('text=Administrator yaratish')
+    ok('administrator yaratildi','/admin/login' in pg.url)
     pg.fill('[name=username]','mutabar'); pg.fill('[name=password]','notogri-parol-123'); pg.click('button:has-text("Kirish")'); ok('xato parol rad etildi',pg.is_visible('text=Login yoki parol noto‘g‘ri'))
     pg.fill('[name=username]','mutabar'); pg.fill('[name=password]',PW); pg.click('button:has-text("Kirish")'); ok('kirish',pg.is_visible('h1:has-text("Bosh panel")')); pg.screenshot(path=S+'/dashboard.png',full_page=True)
     # media yuklash (bo‘laklab: video 1 MB dan katta)

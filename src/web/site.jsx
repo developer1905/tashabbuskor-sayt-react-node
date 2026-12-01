@@ -282,12 +282,21 @@ export function SiteApp({ data }) {
   useEffect(() => { if (zoomed) box.current.showModal(); }, [zoomed]);
   const toggle = () => { setEn(!en); try { localStorage.setItem('lang', en ? 'uz' : 'en'); } catch { /* */ } };
   const View = VIEWS[page.view];
+  const menuNav = nav.filter((n) => !n.auth);
+  const authNav = nav.filter((n) => n.auth);
   return <Page.Provider value={{ en, home, zoom: (img) => setZoomed({ src: img.src, alt: img.alt }) }}>
     <header>
-      <div className="w top"><a className="home" href="/" aria-label="Bosh sahifa"><img src={src(site.logo)} alt="Logo" /></a><div className="brand"><a href="/"><T v={site.name} /></a></div><button id="lg" type="button" onClick={toggle}>{en ? 'UZ' : 'EN'}</button></div>
+      <div className="w top">
+        <a className="home" href="/" aria-label="Bosh sahifa"><img src={src(site.logo)} alt="Logo" /></a>
+        <div className="brand"><a href="/"><T v={site.name} /></a></div>
+        <div className="top-auth">
+          {authNav.map((n, i) => <a key={n.href} href={n.href} className={i === 1 ? 'auth-btn primary' : 'auth-btn'} aria-current={n.current ? 'page' : undefined}><T v={n.label} /></a>)}
+        </div>
+        <button id="lg" type="button" onClick={toggle}>{en ? 'UZ' : 'EN'}</button>
+      </div>
       <nav className="w" ref={navRef}>
         <a href="/" aria-current={home ? 'page' : undefined}><T v={{ uz: 'Bosh sahifa', en: 'Home' }} /></a>
-        {nav.map((n) => <a key={n.href} href={n.href} aria-current={n.current ? 'page' : undefined}><T v={n.label} /></a>)}
+        {menuNav.map((n) => <a key={n.href} href={n.href} aria-current={n.current ? 'page' : undefined}><T v={n.label} /></a>)}
       </nav>
     </header>
     <main><View p={page} /></main>

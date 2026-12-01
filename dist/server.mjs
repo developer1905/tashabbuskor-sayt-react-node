@@ -12784,16 +12784,19 @@ function SiteApp({ data }) {
     }
   };
   const View = VIEWS[page.view];
+  const menuNav = nav.filter((n) => !n.auth);
+  const authNav = nav.filter((n) => n.auth);
   return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Page.Provider, { value: { en, home, zoom: (img) => setZoomed({ src: img.src, alt: img.alt }) }, children: [
     /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", { children: [
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "w top", children: [
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { className: "home", href: "/", "aria-label": "Bosh sahifa", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", { src: src(site2.logo), alt: "Logo" }) }),
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "brand", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { href: "/", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: site2.name }) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "top-auth", children: authNav.map((n, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { href: n.href, className: i === 1 ? "auth-btn primary" : "auth-btn", "aria-current": n.current ? "page" : void 0, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: n.label }) }, n.href)) }),
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { id: "lg", type: "button", onClick: toggle, children: en ? "UZ" : "EN" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", { className: "w", ref: navRef, children: [
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { href: "/", "aria-current": home ? "page" : void 0, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: { uz: "Bosh sahifa", en: "Home" } }) }),
-        nav.map((n) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { href: n.href, "aria-current": n.current ? "page" : void 0, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: n.label }) }, n.href))
+        menuNav.map((n) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { href: n.href, "aria-current": n.current ? "page" : void 0, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(T, { v: n.label }) }, n.href))
       ] })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(View, { p: page }) }),
@@ -12877,12 +12880,12 @@ function renderPage(ctx, c, page, { title, active = "", description, noindex, st
   }
   const u = ctx.session ? currentUser(ctx) : peekUser(ctx.req);
   if (!u) {
-    nav.push({ href: "/login", label: { uz: "Kirish", en: "Login" }, current: active === "login" });
-    nav.push({ href: "/register", label: { uz: "Ro‘yxatdan o‘tish", en: "Register" }, current: active === "register" });
+    nav.push({ href: "/login", label: { uz: "Kirish", en: "Login" }, current: active === "login", auth: true });
+    nav.push({ href: "/register", label: { uz: "Ro‘yxatdan o‘tish", en: "Register" }, current: active === "register", auth: true });
   } else if (u.role === "user") {
-    nav.push({ href: "/profile", label: { uz: `Profil (${u.username})`, en: `Profile (${u.username})` }, current: active === "profile" });
+    nav.push({ href: "/profile", label: { uz: `Profil (${u.username})`, en: `Profile (${u.username})` }, current: active === "profile", auth: true });
   } else {
-    nav.push({ href: "/admin", label: { uz: "Admin panel", en: "Admin panel" }, current: false });
+    nav.push({ href: "/admin", label: { uz: "Admin panel", en: "Admin panel" }, current: false, auth: true });
   }
   const data = { site: { name: c.site.name, logo: c.site.logo, footer: c.site.footer }, nav, page };
   html(sitePage(data, { title, description: description ?? c.site.description.uz, noindex, design: c.design, nonce: ctx.nonce }), status);

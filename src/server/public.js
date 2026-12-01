@@ -39,12 +39,12 @@ export function renderPage(ctx, c, page, { title, active = '', description, noin
   }
   const u = ctx.session ? auth.currentUser(ctx) : auth.peekUser(ctx.req);
   if (!u) {
-    nav.push({ href: '/login', label: { uz: 'Kirish', en: 'Login' }, current: active === 'login' });
-    nav.push({ href: '/register', label: { uz: 'Ro‘yxatdan o‘tish', en: 'Register' }, current: active === 'register' });
+    nav.push({ href: '/login', label: { uz: 'Kirish', en: 'Login' }, current: active === 'login', auth: true });
+    nav.push({ href: '/register', label: { uz: 'Ro‘yxatdan o‘tish', en: 'Register' }, current: active === 'register', auth: true });
   } else if (u.role === 'user') {
-    nav.push({ href: '/profile', label: { uz: `Profil (${u.username})`, en: `Profile (${u.username})` }, current: active === 'profile' });
+    nav.push({ href: '/profile', label: { uz: `Profil (${u.username})`, en: `Profile (${u.username})` }, current: active === 'profile', auth: true });
   } else {
-    nav.push({ href: '/admin', label: { uz: 'Admin panel', en: 'Admin panel' }, current: false });
+    nav.push({ href: '/admin', label: { uz: 'Admin panel', en: 'Admin panel' }, current: false, auth: true });
   }
   const data = { site: { name: c.site.name, logo: c.site.logo, footer: c.site.footer }, nav, page };
   html(sitePage(data, { title, description: description ?? c.site.description.uz, noindex, design: c.design, nonce: ctx.nonce }), status);
